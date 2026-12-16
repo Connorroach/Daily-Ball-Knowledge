@@ -1,0 +1,958 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ball Knowledge</title>
+<meta name="claude:search" content="Ball Knowledge is a daily sports chain game for football, basketball, baseball and hockey fans. You name a real player, the computer answers with something about that player, like a team, jersey number or college, and you must name another player who fits; categories can't repeat and you win by making the computer run out. Each sport has its own look: turf, hardwood, ballpark and ice, with a fewest-moves score, a daily puzzle, best answers and an unlimited mode.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Saira+Condensed:wght@700;800&family=Bungee&family=Alfa+Slab+One&family=Russo+One&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#101611;--ink:#f3f6f2;--mute:#b9c4bb;--panel:#151d17;--line:rgba(255,255,255,.14);--acc:#ff6a13;--acc2:#ffd23f;--good:#38d27a;--bad:#ff4d4d;--hfont:'Saira Condensed',Impact,sans-serif;--card:#1b241d;--cardink:#f3f6f2}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;min-height:100%}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+button,input{font:inherit}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--acc2);outline-offset:2px}
+.top{display:flex;align-items:center;gap:12px;padding:12px max(16px,4vw);background:rgba(0,0,0,.55);border-bottom:3px solid var(--acc);position:relative;z-index:2}
+.logo{font:800 30px/1 'Saira Condensed',Impact,sans-serif;letter-spacing:.5px;text-decoration:none;color:#fff;white-space:nowrap}
+.logo b{color:var(--acc)}
+.top nav{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.top nav a{padding:8px 12px;border-radius:999px;text-decoration:none;font-weight:600;font-size:14px;color:#dfe6e0}
+.top nav a.on{background:var(--acc);color:#111}
+@media(max-width:640px){.top nav{display:none}}
+main{min-height:calc(100vh - 60px)}
+.wrap{max-width:1100px;margin:0 auto;padding:clamp(18px,4vw,40px) max(16px,4vw)}
+
+/* ---------- home ---------- */
+.home{background:#0d120e}
+.hero{text-align:center;padding:clamp(28px,6vw,64px) 16px 8px}
+.hero h1{font:800 clamp(44px,9vw,96px)/.95 'Saira Condensed',Impact,sans-serif;margin:0;text-transform:none}
+.hero h1 b{color:#ff6a13}
+.hero p{max-width:40em;margin:14px auto 0;color:#c9d3cb;font-size:17px}
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;max-width:900px;margin:26px auto 0;text-align:left}
+.how div{border-top:3px solid #ff6a13;padding-top:10px}
+.how b{display:block;font:800 22px/1.1 'Saira Condensed',sans-serif}
+.how span{color:#b9c4bb;font-size:15px}
+.sports{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:34px}
+.tile{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:300px;border-radius:18px;overflow:hidden;text-decoration:none;color:#fff;padding:18px;box-shadow:0 14px 30px rgba(0,0,0,.4);transition:transform .15s}
+.tile:hover{transform:translateY(-3px)}
+.tile svg.art{position:absolute;inset:0;width:100%;height:100%}
+.tile h2{position:relative;margin:0;font-size:clamp(22px,2.6vw,34px);line-height:1}
+.tile p{position:relative;margin:6px 0 0;font-size:14px;opacity:.95}
+.tile .st{position:relative;margin-top:10px;font-weight:800;font-size:13px;background:rgba(0,0,0,.45);padding:6px 10px;border-radius:999px;align-self:flex-start}
+@media(max-width:900px){.sports{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.how{grid-template-columns:1fr}.tile{min-height:220px}}
+footer{color:#97a39a;font-size:13px;text-align:center;padding:26px 16px 40px}
+
+/* ---------- sport themes ---------- */
+body[data-s=football]{--bg:#1b5e2e;--panel:#0d2414;--acc:#ff6a13;--acc2:#ffd23f;--hfont:'Saira Condensed',Impact,sans-serif;--card:#102c18}
+body[data-s=football] main{background:
+  repeating-linear-gradient(90deg,transparent 0 calc(10% - 3px),rgba(255,255,255,.55) calc(10% - 3px) 10%),
+  repeating-linear-gradient(90deg,#1f6b34 0 10%,#1a5e2d 10% 20%)}
+body[data-s=basketball]{--bg:#c98b4f;--panel:#1c130c;--acc:#ff7a1a;--acc2:#ffe08a;--hfont:Bungee,Impact,sans-serif;--card:#251a11}
+body[data-s=basketball] main{background:
+  radial-gradient(circle at 50% 0,transparent 0 160px,rgba(255,255,255,.7) 160px 165px,transparent 165px),
+  linear-gradient(90deg,transparent 49.7%,rgba(255,255,255,.7) 49.7% 50.3%,transparent 50.3%),
+  repeating-linear-gradient(90deg,#d79c5e 0 46px,#c98b4f 46px 92px,#dba468 92px 138px,#c4844a 138px 184px)}
+body[data-s=baseball]{--bg:#2c7a35;--panel:#0f2a17;--acc:#e2231a;--acc2:#f5f1e6;--hfont:'Alfa Slab One',Georgia,serif;--card:#123220}
+body[data-s=baseball] main{background:
+  radial-gradient(ellipse 70% 55% at 50% 105%,#c4693a 0 60%,transparent 60.3%),
+  repeating-linear-gradient(135deg,#2f8139 0 60px,#28722f 60px 120px)}
+body[data-s=hockey]{--bg:#e9f3f9;--panel:#ffffff;--acc:#d2232a;--acc2:#1f4e9e;--hfont:'Russo One',Impact,sans-serif;--card:#ffffff;--cardink:#0f1f2e;--ink:#0f1f2e;--mute:#4a5d6e;--line:rgba(15,31,46,.15);color-scheme:light}
+body[data-s=hockey] main{background:
+  radial-gradient(circle at 50% 50%,transparent 0 120px,rgba(31,78,158,.55) 120px 124px,transparent 124px),
+  linear-gradient(90deg,transparent 30%,rgba(31,78,158,.6) 30% 31.5%,transparent 31.5% 49.3%,rgba(210,35,42,.65) 49.3% 50.7%,transparent 50.7% 68.5%,rgba(31,78,158,.6) 68.5% 70%,transparent 70%),
+  linear-gradient(180deg,#f4f9fc,#dcebf4)}
+body[data-s=hockey] .top{background:#0f1f2e}
+
+/* ---------- game ---------- */
+.game{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:18px;align-items:start}
+@media(max-width:860px){.game{grid-template-columns:1fr}}
+.board{background:var(--panel);color:var(--cardink);border-radius:18px;padding:clamp(16px,3vw,28px);box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.meta{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:14px;color:var(--mute)}
+.meta .mode{font-weight:800;color:var(--cardink)}
+.pill{padding:4px 10px;border-radius:999px;background:rgba(127,127,127,.18);font-weight:700}
+.score{margin-left:auto;display:flex;gap:16px;text-align:center}
+.score div{display:flex;flex-direction:column}
+.score b{font:400 28px/1 var(--hfont);color:var(--acc)}
+.score small{font-size:12px;color:var(--mute)}
+.ask{margin:20px 0 6px;font-size:15px;color:var(--mute);font-weight:600}
+.cat{font:400 clamp(28px,5vw,46px)/1.08 var(--hfont);margin:0;color:var(--cardink)}
+.cat em{font-style:normal;color:var(--acc)}
+.tier{display:inline-block;margin-top:10px;font-size:13px;font-weight:800;padding:4px 10px;border-radius:999px;background:var(--acc);color:#fff}
+.because{margin-top:8px;color:var(--mute);font-size:15px}
+.field{position:relative;margin-top:22px}
+.field input{width:100%;min-height:56px;padding:12px 16px;border-radius:12px;border:2px solid var(--line);background:rgba(127,127,127,.08);color:var(--cardink);font-size:18px}
+.field input:focus{border-color:var(--acc);outline:none}
+.sug{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:5;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:0 16px 40px rgba(0,0,0,.35);display:none}
+.sug.on{display:block}
+.sug button{display:flex;width:100%;gap:10px;align-items:center;text-align:left;padding:11px 14px;border:0;background:none;color:var(--cardink);cursor:pointer;min-height:44px}
+.sug button.hl,.sug button:hover{background:rgba(127,127,127,.18)}
+.sug small{margin-left:auto;color:var(--mute);white-space:nowrap}
+.msg{min-height:26px;margin-top:10px;font-weight:600}
+.msg.bad{color:var(--bad)}.msg.good{color:var(--good)}
+body[data-s=hockey] .msg.good{color:#13803f}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:8px}
+.btn{min-height:46px;padding:0 20px;border-radius:999px;border:0;background:var(--acc);color:#fff;font-weight:800;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.btn.ghost{background:transparent;border:2px solid var(--line);color:var(--cardink)}
+.btn.big{min-height:56px;font:400 22px/1 var(--hfont);padding:0 28px}
+.side{background:var(--panel);color:var(--cardink);border-radius:18px;padding:18px;box-shadow:0 20px 50px rgba(0,0,0,.3)}
+.sart{height:130px;margin:-18px -18px 14px;border-radius:18px 18px 0 0;overflow:hidden;position:relative}.sart svg{position:absolute;inset:0;width:100%;height:100%}
+.side h3{margin:0 0 10px;font:400 20px/1.1 var(--hfont)}
+.chain{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.chain li{display:grid;grid-template-columns:28px 1fr auto;gap:8px;align-items:start;padding:8px 0;border-top:1px solid var(--line);font-size:14px}
+.chain .n{font:400 16px/1.3 var(--hfont);color:var(--acc)}
+.chain .who{font-weight:800;font-size:15px}
+.chain .why{color:var(--mute)}
+.chain .pts{font-weight:800;color:var(--good)}
+body[data-s=hockey] .chain .pts{color:#13803f}
+.empty{color:var(--mute);font-size:14px}
+.loading{text-align:center;padding:60px 16px;color:var(--cardink)}
+.bar{height:8px;background:rgba(127,127,127,.25);border-radius:4px;overflow:hidden;max-width:320px;margin:14px auto}
+.bar b{display:block;height:100%;width:0;background:var(--acc)}
+.intro h2{font:400 clamp(30px,5vw,48px)/1.05 var(--hfont);margin:0 0 8px}
+.intro p{color:var(--mute);max-width:38em}
+.rules{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:18px 0}
+.rules div{border-top:3px solid var(--acc);padding-top:8px;font-size:14px;color:var(--mute)}
+.rules b{display:block;color:var(--cardink);font:400 20px/1.1 var(--hfont)}
+@media(max-width:600px){.rules{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.result .head{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.result .big{font:400 clamp(56px,12vw,96px)/1 var(--hfont);color:var(--acc)}
+.result h2{font:400 clamp(26px,4vw,40px)/1.05 var(--hfont);margin:0}
+.result .pct{font-size:18px;font-weight:800;margin-top:6px}
+.result h3{font:400 22px/1.1 var(--hfont);margin:28px 0 10px}
+.best{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.best li{padding:10px 0;border-top:1px solid var(--line)}
+.best .q{color:var(--mute);font-size:14px}
+.best .a{font-weight:700}
+.best .a span{display:inline-block;margin:4px 6px 0 0;padding:3px 10px;border-radius:999px;background:rgba(127,127,127,.18);font-weight:600;font-size:14px}
+.best .a span.w{background:var(--acc);color:#fff}
+.route{display:grid;gap:8px}
+.route div{display:grid;grid-template-columns:30px 1fr;gap:8px;align-items:baseline}
+.route b{font:400 18px/1 var(--hfont);color:var(--acc)}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;text-align:center;margin-top:22px}
+.stats b{display:block;font:400 28px/1.1 var(--hfont);color:var(--acc)}
+.stats span{font-size:12px;color:var(--mute)}
+.modes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:18px}
+.mode-b{min-height:64px;border-radius:12px;border:2px solid var(--line);background:rgba(127,127,127,.08);color:var(--cardink);cursor:pointer;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:8px 12px;text-align:left}
+.mode-b b{font:400 18px/1.1 var(--hfont)}.mode-b span{font-size:13px;color:var(--mute)}
+.mode-b.on{border-color:var(--acc);background:var(--acc);color:#fff}.mode-b.on span{color:#fff}
+.mdesc{margin:10px 0 0;font-size:15px}
+@media(max-width:600px){.modes{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.clock{height:10px;margin-top:16px;border-radius:5px;background:rgba(127,127,127,.25);overflow:hidden}
+.clock b{display:block;height:100%;width:100%;background:var(--good)}
+.clock.low b{background:var(--bad)}
+.secs{font:400 18px/1 var(--hfont);text-align:right;margin-top:6px;color:var(--mute);font-variant-numeric:tabular-nums}
+.lock{border:2px dashed var(--line);border-radius:14px;padding:16px;margin-top:16px}
+.lock h4{margin:0 0 4px;font:400 20px/1.1 var(--hfont)}
+.lock p{margin:0 0 8px;color:var(--mute);font-size:15px}
+.copybox{width:100%;min-height:90px;margin-top:8px;padding:10px;border-radius:8px;font:15px Inter,sans-serif}
+.small{font-size:13px;color:var(--mute)}
+@media(prefers-reduced-motion:reduce){.tile{transition:none}}
+.sharebox{margin-top:16px}.sharebox img{display:block;width:100%;max-width:360px;border-radius:14px;box-shadow:0 14px 40px rgba(0,0,0,.35);margin:0 0 12px}
+.shbtns{display:flex;flex-wrap:wrap;gap:8px}.shbtns .btn{text-decoration:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 4px}.chip{padding:6px 12px;border-radius:999px;background:rgba(127,127,127,.18);font-weight:700;font-size:14px}
+.chip.on{background:var(--acc);color:#fff}.chip.out{opacity:.45;text-decoration:line-through}
+.roomcode{font:400 clamp(56px,14vw,96px)/1 var(--hfont);letter-spacing:.12em;color:var(--acc);margin:8px 0}
+.picks{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px;margin-top:12px;max-height:420px;overflow:auto}
+.pick{text-align:left;min-height:52px;padding:10px 12px;border-radius:12px;border:2px solid var(--line);background:rgba(127,127,127,.08);color:var(--cardink);font:600 15px/1.25 Inter,sans-serif;cursor:pointer}
+.pick small{display:block;font-weight:800;font-size:12px;color:var(--acc);margin-top:3px}.pick:hover{border-color:var(--acc)}
+.lbl{display:block;font-weight:700;margin:14px 0 6px}.joinrow{align-items:center}.field.code{max-width:160px}.field.code input{text-transform:uppercase;letter-spacing:.2em;text-align:center}
+.mp h3{font:400 20px/1.1 var(--hfont);margin:18px 0 6px}
+.mpchain li{grid-template-columns:minmax(60px,90px) 1fr}.mpchain .n{font:800 13px/1.4 Inter,sans-serif;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+</style>
+</head>
+<body data-s="home">
+<header class="top"><a class="logo" href="#">Ball <b>Knowledge</b></a>
+<nav id="nav"><a href="#football">Football</a><a href="#basketball">Basketball</a><a href="#baseball">Baseball</a><a href="#hockey">Hockey</a></nav></header>
+<main id="main"><div class="loading">Loading…</div></main>
+<script>
+{
+const SP = {
+  football:{name:'Football',lg:'NFL',file:'data/football.json',size:2974302,em:'\u{1F3C8}',ball:'football',
+    blurb:'Every NFL roster since 1920: teams, numbers, colleges, draft and rings.'},
+  basketball:{name:'Basketball',lg:'NBA',file:'data/basketball.json',size:495474,em:'\u{1F3C0}',ball:'basketball',
+    blurb:'Every NBA player since 1946, through this season’s rookies: teams, colleges, draft, stats, awards.'},
+  baseball:{name:'Baseball',lg:'MLB',file:'data/baseball.json',size:2424984,em:'⚾',ball:'baseball',
+    blurb:'Every MLB player since 1871, through the 2026 rookies: teams, managers, awards, stats, birthplaces.'},
+  hockey:{name:'Hockey',lg:'NHL',file:'data/hockey.json',size:790058,em:'\u{1F3D2}',ball:'puck',
+    blurb:'Every NHL roster since 1917: teams, sweater numbers, birthplaces, Cups.'}
+};
+const ART = {
+football:`<svg class="art" viewBox="0 0 300 320" preserveAspectRatio="xMidYMid slice"><rect width="300" height="320" fill="#1f6b34"/><g fill="#1a5e2d"><rect x="0" width="30" height="320"/><rect x="60" width="30" height="320"/><rect x="120" width="30" height="320"/><rect x="180" width="30" height="320"/><rect x="240" width="30" height="320"/></g><g stroke="#fff" stroke-opacity=".7" stroke-width="3"><path d="M30 0v320M90 0v320M150 0v320M210 0v320M270 0v320"/></g><g fill="#fff" opacity=".6" font-family="Saira Condensed,sans-serif" font-weight="800" font-size="26"><text x="76" y="240">20</text><text x="136" y="240">30</text><text x="196" y="240">40</text></g><rect x="0" y="0" width="300" height="320" fill="url(#fg)"/><defs><linearGradient id="fg" x1="0" y1="0" x2="0" y2="1"><stop offset=".4" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".75"/></linearGradient></defs><ellipse cx="160" cy="176" rx="76" ry="18" fill="#000" opacity=".3"/><g transform="rotate(-28 150 110)"><ellipse cx="150" cy="110" rx="82" ry="48" fill="#8a4a1f"/><path d="M68 110a82 48 0 0 0 164 0z" fill="#6f3914"/><path d="M90 86q60-30 120 0" stroke="#c98a5a" stroke-width="6" fill="none" stroke-linecap="round" opacity=".7"/><path d="M98 84v52M202 84v52" stroke="#fff" stroke-width="7"/><path d="M118 110h64" stroke="#fff" stroke-width="5"/><path d="M128 101v18M140 101v18M152 101v18M164 101v18M176 101v18" stroke="#fff" stroke-width="5" stroke-linecap="round"/></g></svg>`,
+basketball:`<svg class="art" viewBox="0 0 300 320" preserveAspectRatio="xMidYMid slice"><rect width="300" height="320" fill="#c98b4f"/><g fill="#d79c5e"><rect width="36" height="320"/><rect x="72" width="36" height="320"/><rect x="144" width="36" height="320"/><rect x="216" width="36" height="320"/><rect x="288" width="36" height="320"/></g><g stroke="#fff" stroke-width="4" fill="none" opacity=".85"><circle cx="150" cy="320" r="90"/><path d="M0 230h300"/><rect x="95" y="230" width="110" height="90"/></g><rect width="300" height="320" fill="url(#bg2)"/><defs><linearGradient id="bg2" x1="0" y1="0" x2="0" y2="1"><stop offset=".4" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".7"/></linearGradient></defs><ellipse cx="160" cy="186" rx="60" ry="12" fill="#000" opacity=".3"/><circle cx="150" cy="108" r="70" fill="#e8772e"/><path d="M150 38a70 70 0 0 1 0 140z" fill="#c95f1c"/><g fill="none" stroke="#2b1406" stroke-width="5"><circle cx="150" cy="108" r="70"/><path d="M150 38v140M80 108h140M104 56c22 26 22 78 0 104M196 56c-22 26-22 78 0 104"/></g><path d="M104 76a52 52 0 0 1 30-28" stroke="#ffd2ad" stroke-width="7" fill="none" stroke-linecap="round"/></svg>`,
+baseball:`<svg class="art" viewBox="0 0 300 320" preserveAspectRatio="xMidYMid slice"><rect width="300" height="320" fill="#2f8139"/><g fill="#28722f"><path d="M0 0h40L0 40zM0 80L80 0h40L0 120zM0 160L160 0h40L0 200zM0 240L240 0h40L0 280zM40 320L300 60v40L80 320zM120 320L300 140v40L160 320zM200 320L300 220v40L240 320z"/></g><path d="M150 330L40 220Q150 110 260 220z" fill="#c4693a"/><path d="M150 300L95 245L150 190L205 245z" fill="#2f8139"/><g fill="#f5f1e6"><rect x="144" y="294" width="12" height="12" transform="rotate(45 150 300)"/><rect x="89" y="239" width="12" height="12" transform="rotate(45 95 245)"/><rect x="199" y="239" width="12" height="12" transform="rotate(45 205 245)"/><rect x="144" y="184" width="12" height="12" transform="rotate(45 150 190)"/></g><rect width="300" height="320" fill="url(#bb)"/><defs><linearGradient id="bb" x1="0" y1="0" x2="0" y2="1"><stop offset=".45" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".65"/></linearGradient></defs><circle cx="150" cy="100" r="64" fill="#f7f4ee"/><path d="M150 36a64 64 0 0 1 0 128z" fill="#e3ddd1"/><g fill="none" stroke="#d1322a" stroke-width="4"><path d="M108 52c18 20 18 76 0 96"/><path d="M192 52c-18 20-18 76 0 96"/><path d="M116 56l-7 5M120 70l-8 3M122 86l-8 1M122 102h-8M121 118l-8-2M118 134l-7-4M184 56l7 5M180 70l8 3M178 86l8 1M178 102h8M179 118l8-2M182 134l7-4"/></g></svg>`,
+hockey:`<svg class="art" viewBox="0 0 300 320" preserveAspectRatio="xMidYMid slice"><rect width="300" height="320" fill="#eef6fb"/><path d="M0 160h300" stroke="#d2232a" stroke-width="8" opacity=".8"/><path d="M0 70h300M0 250h300" stroke="#1f4e9e" stroke-width="8" opacity=".7"/><circle cx="150" cy="160" r="60" fill="none" stroke="#1f4e9e" stroke-width="4" opacity=".6"/><g stroke="#cfe0ec" stroke-width="2" opacity=".9"><path d="M20 30l80 40M200 280l80-30M30 210l60 10"/></g><rect width="300" height="320" fill="url(#hk)"/><defs><linearGradient id="hk" x1="0" y1="0" x2="0" y2="1"><stop offset=".45" stop-color="#0f1f2e" stop-opacity="0"/><stop offset="1" stop-color="#0f1f2e" stop-opacity=".8"/></linearGradient></defs><path d="M228 20L150 138h-52" stroke="#c48a4a" stroke-width="12" fill="none" stroke-linecap="round"/><path d="M154 132h-56" stroke="#1d1d1d" stroke-width="12" stroke-linecap="round"/><ellipse cx="150" cy="190" rx="50" ry="16" fill="#000"/><rect x="100" y="166" width="100" height="24" fill="#1b1d1c"/><ellipse cx="150" cy="166" rx="50" ry="16" fill="#3a3d3b"/><ellipse cx="138" cy="162" rx="22" ry="5" fill="#5a5f5c"/></svg>`
+};
+const TIER = {team:1,pos:1,champ:1,num:2,col:2,dteam:2,award:2,allstar:2,pick1:2,honor:2,mile:2,hof:2,first:3,dyear:3,dround:3,bplace:3,bprov:3,journey:3,hand:3,bats:3,shoots:3,hs:3,intl:3,stat:3,heis:3,natty:3,coach:3,hstate:3,rival:3,age:3,career:3,oneteam:3,transfer:3,dad:3,pick:3,word:3,hyph:4,suffix:4,allit:4,size:4,month:4,letter:5,born:5};
+const TNAME = ['','Easy one','Getting harder','Deep cut','Digging deep','Last resort'];
+const TIME = 15; let tick = null;
+const stopClock = () => { clearInterval(tick); tick = null; };
+// scoring: beat the computer in as few moves as possible. score is a rank value only:
+// any win beats any loss, fewer moves beats more; among losses a longer chain ranks higher.
+// points: matching the fastest possible win (par) scores 1,000; more moves scale it down (par/moves); a loss scores 0.
+const pointsFor = g => !g.won ? 0 : (!g.par ? 1000 : Math.min(1000, Math.round(1000 * g.par / g.chain.length)));
+const scoreOf = g => g.won ? 10000 + (g.pts||0) : g.chain.length;   // rank value: wins above losses, then points, then longer chains
+const PAR = new Map();
+function ensurePar(g){
+  const key = `${g.sp}|${g.lv}|${g.seed}|${g.start}`, m = MODES[g.lv];
+  if (!PAR.has(key)) PAR.set(key, (async()=>{
+    if (!m.adapt || g.cap != null){ const p = await findPar(DATA[g.sp], g); return {n: p ? p.length : 0, path: p || [], cap: g.cap}; }
+    let last = null;
+    for (const cap of m.adapt){ const p = await findPar(DATA[g.sp], {...g, cap}); last = {n: p ? p.length : 0, path: p || [], cap}; if (p && p.length <= m.maxPar) break; }
+    return last;
+  })());
+  return PAR.get(key).then(r=>{ if (g.cap == null && r.cap != null){ g.cap = r.cap; if (G === g) LV = lvFor(g); } if (g.par == null){ g.par = r.n; g.parPath = r.path; } return r; });
+}
+const movesTxt = n => `${n} move${n===1?'':'s'}`;
+const MODES = {
+  // order: groups of difficulty tiers the computer asks from, first group first. cap: how many facts it knows about any one player.
+  rookie:{name:'Rookie',order:[[1],[2]],cap:5,min:8,mult:1,pick:'any',desc:'Friendly questions: teams, positions, titles, numbers, colleges. The computer only knows a few things about each player, so you can stump it fast. You also see how many players fit.'},
+  veteran:{name:'Veteran',order:[[2,3],[1],[4]],cap:7,min:4,mult:1.5,pick:'any',desc:'Mixes in the niche and fun stuff: stat seasons, awards, birthplaces, rivals, transfers, dads in the league, food in the name. Hard to stump, but doable.'},
+  allpro:{name:'All-Pro',order:[[3,4],[2],[5],[1]],cap:8,min:3,mult:2,pick:'rare',desc:'Goes straight to hard, rare questions. It knows a lot, but not everything, so a sharp chain can stump it.'},
+  hof:{name:'Hall of Fame',order:[[3,4],[2],[5],[1]],cap:12,adapt:[16,14,12,11,10,9,8],maxPar:35,min:2,mult:3,pick:'rare',desc:'The hardest, rarest questions first, and the computer knows everything we know. Stumping it takes real ball knowledge.'}
+};
+const rankOf = t => { const i = LV.order.findIndex(g=>g.includes(t)); return i<0 ? 99 : i; };
+let LV = MODES.veteran;
+// a game's mode settings; Hall of Fame tunes how much the computer knows per puzzle so every puzzle can be won
+const lvFor = g => { const m = MODES[g.lv] || MODES.hof; return g.cap != null && g.cap !== m.cap ? {...m, cap: g.cap} : m; };
+const setG = g => { G = g; LV = lvFor(g); return g; };
+const PAY_URL = ''; // paste a Stripe Payment Link here to switch on the $5 unlock
+const LAUNCH = Date.UTC(2026,11,16);
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm = s => s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9 ]/g,'').replace(/\s+/g,' ').trim();
+const todayKey = () => {const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
+const dayNo = () => {const d=new Date();return Math.max(0,Math.round((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-LAUNCH)/864e5))};
+function rng(seed){return()=>{seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const hash = s => {let h=2166136261;for(const c of s)h=Math.imul(h^c.charCodeAt(0),16777619);return h>>>0};
+const store = {get(k,d){try{const v=localStorage.getItem('bk5:'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('bk5:'+k,JSON.stringify(v))}catch(e){}}};
+
+// ---------- data ----------
+const DATA = {};
+async function load(sp, onp){
+  if (DATA[sp]) return DATA[sp];
+  const res = await fetch(SP[sp].file);
+  let text;
+  if (res.body && res.body.getReader){
+    const rd = res.body.getReader(), parts=[]; let got=0;
+    for(;;){const {done,value}=await rd.read(); if(done)break; parts.push(value); got+=value.length; onp&&onp(got/SP[sp].size);}
+    const all = new Uint8Array(got); let o=0; for(const p of parts){all.set(p,o);o+=p.length}
+    text = new TextDecoder().decode(all);
+  } else text = await res.text();
+  const j = JSON.parse(text);
+  const C = j.cats.length, P = j.players;
+  const type = j.cats.map(c=>c[0]), label = j.cats.map(c=>c[1]);
+  const members = Array.from({length:C},()=>[]), ncount = new Int32Array(C);
+  const pc = P.map(p=>new Set(p[4]));
+  P.forEach((p,i)=>{for(const c of p[4]){members[c].push(i); if(p[3])ncount[c]++}});
+  const nm = P.map(p=>norm(p[0]));
+  return DATA[sp] = {P,pc,type,label,members,ncount,nm,C};
+}
+
+// ---------- engine ----------
+// what the computer knows about a player in this mode (fixed per player, so used categories count against the cap)
+const KN = {};
+function known(D, p){
+  const key = LV.name+'|'+LV.cap+'|'+D.C, k = KN[key] || (KN[key] = new Map());
+  let v = k.get(p); if (v) return v;
+  v = D.P[p][4].filter(c=>rankOf(TIER[D.type[c]])<99 && D.ncount[c]>=LV.min);
+  v.sort((a,b)=>rankOf(TIER[D.type[a]])-rankOf(TIER[D.type[b]]) || D.ncount[b]-D.ncount[a] || a-b);
+  if (LV.cap) v = v.slice(0, LV.cap);
+  k.set(p, v); return v;
+}
+function opts(D, p, usedC, rem, pUsed){
+  const sub = (!pUsed && D.P[p][3]) ? 1 : 0, out=[];
+  for (const c of known(D,p)){ if(usedC.has(c)) continue; if(rem[c]-sub>=LV.min) out.push(c); }
+  return out;
+}
+const RICH = 6;
+const rich = (D, p) => D.P[p][4].length >= RICH;
+function freshPick(D, usedC, rem, seed){
+  const ok=[]; for (let c=0;c<D.C;c++){ const t=TIER[D.type[c]]; if(!usedC.has(c)&&t&&rankOf(t)===0&&t<=3&&rem[c]>=15) ok.push(c); }
+  return ok.length ? ok[Math.floor(rng(seed)()*ok.length)] : null;
+}
+const minTier = (D, cs) => cs.reduce((m,c)=>Math.min(m,TIER[D.type[c]]),9);
+// the group of categories the computer will choose its next question from
+function prefGroup(D, cs){
+  const r = cs.reduce((m,c)=>Math.min(m,rankOf(TIER[D.type[c]])),99);
+  return cs.filter(c=>rankOf(TIER[D.type[c]])===r);
+}
+function computerPick(D, cs, seed, rem){
+  let pool = prefGroup(D, cs).sort((a,b)=>a-b);
+  if (LV.pick==='rare' && rem){ pool.sort((a,b)=>rem[a]-rem[b] || a-b); pool = pool.slice(0,3); }
+  return pool[Math.floor(rng(seed)()*pool.length)];
+}
+// daily opener: alternates a team and a college (teams only where there are no colleges),
+// walking a fixed shuffle so it doesn't repeat until the list runs out. Same for every player and every mode.
+function openers(D, type){
+  const last = p => +String(D.P[p][1]).slice(-4), ok=[];
+  let ok2=[];
+  const gone = /^played for the (Oilers|Bobcats|SuperSonics|Bullets|Expos|Senators|Browns|Pilots|Colt \.45s|Indians|Thrashers|Coyotes|Nordiques|North Stars|Whalers|Scouts|Rockies|Barons|Seals|Golden Seals)$/;
+  for (let c=0;c<D.C;c++) if (D.type[c]===type && D.ncount[c]>=25 && D.members[c].some(p=>last(p)>=2024) && !(gone.test(D.label[c]) && !(D.label[c]==='played for the Oilers' && D.members[c].some(p=>D.P[p][2]==='C'||D.P[p][2]==='D')) && !(D.label[c]==='played for the Browns' && D.type[c]==='team' && D.members[c].some(p=>D.P[p][2]==='QB')) && !(D.label[c]==='played for the Senators' && D.members[c].some(p=>D.P[p][2]==='LW'||D.P[p][2]==='D')) && !(D.label[c]==='played for the Rockies' && D.members[c].some(p=>D.P[p][2]==='P')))) ok2.push(c);
+  // teams: every current franchise; colleges: the 36 that produced the most well-known players
+  if (type==='col') ok2 = ok2.sort((x,y)=>D.ncount[y]-D.ncount[x]).slice(0,36);
+  ok2.sort((x,y)=>x-y); ok.push(...ok2);
+  const r = rng(hash(type+D.C)); for (let i=ok.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[ok[i],ok[j]]=[ok[j],ok[i]]}
+  return ok;
+}
+function startCat(D, seed, day, lv){
+  const T = openers(D,'team'), C = openers(D,'col');
+  // every difficulty gets the same opener on a given day
+  if (day == null){ const all=T.concat(C); return all[Math.floor(rng(seed)()*all.length)]; }
+  if (!C.length || day%2===0) return T[Math.floor(day/(C.length?2:1)) % T.length];
+  return C[Math.floor(day/2) % C.length];
+}
+function newGame(sp, mode, lv){
+  const D = DATA[sp];
+  const seed = mode==='daily' ? hash(sp+todayKey()) : (Math.random()*4e9)>>>0;
+  LV = MODES[lv];
+  const g = {sp, mode, lv, seed, day: dayNo(), start:0, ask:0, chain:[],  misses:[], score:0, over:false, won:false, from:null};
+  g.start = g.ask = startCat(D, seed, mode==='daily' ? g.day : null, lv);
+  setTimeout(()=>ensurePar(g), 50);
+  return g;
+}
+// rebuild derived sets from the chain (so saved games restore exactly)
+function derive(g){
+  const D = DATA[g.sp];
+  const usedC = new Set([g.start]), usedP = new Set(), rem = Int32Array.from(D.ncount);
+  let ask = g.start;
+  const steps = [];
+  for (let i=0;i<g.chain.length;i++){
+    const p = g.chain[i].p;
+    steps.push({ask, usedC:[...usedC], usedP:[...usedP], rem:null});
+    usedP.add(p); if (D.P[p][3]) for (const c of D.P[p][4]) rem[c]--;
+    const o = opts(D, p, usedC, rem, true);
+    if (!o.length && rich(D,p)) { ask = -1; break; }
+    ask = o.length ? computerPick(D, o, g.seed + i*7919 + 1, rem) : freshPick(D, usedC, rem, g.seed + i*7919 + 1); usedC.add(ask);
+    if (ask == null) { ask = -1; break; }
+  }
+  return {usedC, usedP, rem, ask, steps};
+}
+
+// ---------- app ----------
+let G = null, S = null, unlocked = store.get('unlocked', false), db = null, user = null, uid = null;
+(async()=>{
+  try{ user = await window.claude?.use?.('user'); if (user && await user.isOwner()) { unlocked = true; } if(user) uid = await user.id?.(); }catch(e){}
+  try{ db = await window.claude?.use?.('db'); }catch(e){ db = null }
+})();
+
+function route(){
+  stopClock(); mpLeave();
+  const h = location.hash.slice(1);
+  document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on', a.getAttribute('href')==='#'+h));
+  if (SP[h]) sportPage(h); else home();
+  window.scrollTo(0,0);
+}
+addEventListener('hashchange', route);
+
+function home(){
+  document.body.dataset.s = 'home';
+  const res = Object.keys(SP).map(sp=>{const done=Object.keys(MODES).filter(l=>(store.get(`daily:${sp}:${l}:${todayKey()}`,null)||{}).over).map(l=>MODES[l].name);return done.length?`Played today: ${done.join(', ')}`:'Today’s puzzle is live'});
+  $('main').innerHTML = `<div class="home"><div class="wrap">
+    <div class="hero"><h1>Ball <b>Knowledge</b></h1>
+      <p>Name a player. The computer fires back with something about them. Name someone else who fits. Keep going until the computer runs out of things to say.</p>
+      <div class="how"><div><b>You name a player</b><span>Any real player, past or present.</span></div><div><b>The computer counters</b><span>“Name someone who wore #11”, “went to Michigan”, “played for the Browns”.</span></div><div><b>No repeats</b><span>Every category burns once. Stump the computer for +100.</span></div></div>
+    </div>
+    <div class="sports">${Object.entries(SP).map(([k,s],i)=>`<a class="tile" href="#${k}">${ART[k]}<h2 style="font-family:${({football:"'Saira Condensed'",basketball:'Bungee',baseball:"'Alfa Slab One'",hockey:"'Russo One'"})[k]},sans-serif">${s.name}</h2><p>${s.blurb}</p><span class="st">${res[i]}</span></a>`).join('')}</div>
+  </div><footer>New daily puzzle in every sport at midnight. Player data from nflverse, sportsdataverse, the Lahman database and NHL rosters.</footer></div>`;
+}
+
+async function sportPage(sp){
+  document.body.dataset.s = sp;
+  $('main').innerHTML = `<div class="wrap"><div class="board loading"><p>Loading every ${SP[sp].lg} player…</p><div class="bar"><b id="pb"></b></div></div></div>`;
+  try { await load(sp, f=>{const b=$('pb'); if(b) b.style.width=Math.min(100,f*100)+'%'}); }
+  catch(e){ $('main').innerHTML = `<div class="wrap"><div class="board"><p>Couldn’t load the player list. Refresh to try again.</p></div></div>`; return; }
+  if (document.body.dataset.s !== sp) return;
+  intro(sp, store.get('lastlv','veteran'));
+}
+
+function intro(sp, lv){
+  const D = DATA[sp], g = newGame(sp,'daily',lv), M = MODES[lv];
+  const saved = store.get(`daily:${sp}:${lv}:${todayKey()}`, null);
+  const st = l => {const r=store.get(`daily:${sp}:${l}:${todayKey()}`,null); return r&&r.over?(r.won?`${(r.pts||0).toLocaleString()} pts · ${movesTxt(r.chain.length)}`:'Done · not beaten'):r&&r.chain&&r.chain.length?'In progress':'Not played'};
+  $('main').innerHTML = `<div class="wrap"><div class="board intro">
+    <span class="pill">${SP[sp].lg} · Daily #${g.day+1}</span>
+    <h2 style="margin-top:12px">Today’s opener: name a player who <em style="font-style:normal;color:var(--acc)">${esc(D.label[g.start])}</em></h2>
+    <p>Then the computer picks something about your player and you name someone else who fits. Every category can only be used once. Stump the computer in as few moves as you can.</p>
+    <div class="modes" role="radiogroup" aria-label="Difficulty">${Object.entries(MODES).map(([k,m])=>`<button role="radio" aria-checked="${k===lv}" class="mode-b${k===lv?' on':''}" data-l="${k}"><b>${m.name}</b><span>${st(k)}</span></button>`).join('')}</div>
+    <p class="mdesc">${M.desc}</p>
+    <div class="rules"><div><b>1,000 points</b>for beating the computer in the fewest possible moves. <span id="parnote">Working out today’s fastest win…</span></div><div><b>Fewer points</b>for every extra move it takes you. Not beating it scores 0</div><div><b>15 seconds</b>per answer. Wrong guesses are free, but if the clock runs out, the game is over</div><div><b>${D.P.length.toLocaleString()}</b>${SP[sp].lg} players to pick from</div></div>
+    <div class="row"><button class="btn big" id="go">${saved&&saved.over?'See today’s result':saved&&saved.chain&&saved.chain.length?'Resume today’s game':'Start today’s game'}</button><button class="btn ghost" id="free">Unlimited ${M.name}</button><button class="btn ghost" id="mpb">Multiplayer</button></div>
+    ${lockHTML()}
+  </div></div>`;
+  document.querySelectorAll('.mode-b').forEach(b=>b.onclick=()=>{store.set('lastlv',b.dataset.l); intro(sp,b.dataset.l)});
+  ensurePar(g).then(r=>{ const el=$('parnote'); if(el) el.textContent = r.n ? `Today’s fastest win: ${movesTxt(r.n)}.` : 'Nobody has found a win today yet.'; });
+  $('go').onclick = async()=>{ if (saved && saved.chain){ setG(saved); return saved.over?results():play(); }
+    if (MODES[lv].adapt && g.cap == null){ $('go').disabled = true; $('go').textContent = 'Setting up today’s puzzle…'; await ensurePar(g); }
+    setG(g); save(); play(); };
+  $('free').onclick = ()=> startFree(sp, lv);
+  $('mpb').onclick = ()=> mpLobby(sp);
+  bindLock();
+}
+
+function lockHTML(){
+  if (unlocked) return '';
+  return `<div class="lock" id="lock"><h4>Unlimited mode · $5 one time</h4><p>The daily game is free. Unlock unlimited games in all four sports with a one-time $5 payment.</p>
+  <div class="row"><button class="btn" id="buy">Unlock for $5</button></div><p class="small" id="buymsg"></p></div>`;
+}
+function bindLock(){
+  const b = $('buy'); if(!b) return;
+  b.onclick = ()=>{
+    if (PAY_URL) { const a=document.createElement('a'); a.href=PAY_URL; a.target='_blank'; a.rel='noopener'; document.body.appendChild(a); a.click(); a.remove(); $('buymsg').textContent='Finish checkout in the new tab, then come back.'; }
+    else $('buymsg').textContent = 'Payments aren’t switched on yet. Check back soon.';
+  };
+}
+function startFree(sp, lv){
+  if (!unlocked) { const l=$('lock'); if(l){l.scrollIntoView({behavior:'smooth',block:'center'}); $('buymsg').textContent='Unlimited mode needs the $5 unlock.'} return; }
+  const g = newGame(sp,'free',lv);
+  if (MODES[lv].adapt){ const b=$('free'); if(b){ b.disabled=true; b.textContent='Setting up…'; } return ensurePar(g).then(()=>{ setG(g); play(); }); }
+  setG(g); play();
+}
+function save(){ if (G && G.mode==='daily') store.set(`daily:${G.sp}:${G.lv}:${todayKey()}`, G); }
+
+function play(){
+  stopClock();
+  const D = DATA[G.sp]; S = derive(G);
+  if (!G.ts || G.tsFor !== G.chain.length) { G.ts = Date.now(); G.tsFor = G.chain.length; save(); }
+  const lg = SP[G.sp].lg;
+  const prev = G.chain.length ? G.chain[G.chain.length-1] : null;
+  $('main').innerHTML = `<div class="wrap"><div class="game">
+    <div class="board">
+      <div class="meta"><span class="mode">${G.mode==='daily'?`${lg} Daily #${G.day+1}`:`${lg} Unlimited`} · ${LV.name}</span>
+        <div class="score"><div><b>${G.chain.length}</b><small>Moves</small></div>${G.par?`<div><b>${G.par}</b><small>Fastest win</small></div>`:''}</div></div>
+      <p class="ask">${prev?`The computer looked at ${esc(D.P[prev.p][0])} and says:`:'Your opener:'}</p>
+      <h2 class="cat">Name a player who <em>${esc(D.label[S.ask])}</em></h2>
+      ${prev?(prev.t===0?`<span class="tier">Fresh category</span><p class="because">We don’t know enough about ${esc(D.P[prev.p][0])} to count that as a stump, so the computer gets a fresh category.</p>`:`<span class="tier">${TNAME[TIER[D.type[S.ask]]]}</span>`):''}
+      ${G.lv==='rookie'?`<p class="because">${D.members[S.ask].filter(x=>D.P[x][3]&&!S.usedP.has(x)).length} well-known players in our records fit.</p>`:''}
+      <div class="field"><input id="q" placeholder="Start typing a player’s name" autocomplete="off" spellcheck="false" aria-label="Player name" aria-autocomplete="list" aria-controls="sug"><div class="sug" id="sug" role="listbox"></div></div>
+      <div class="clock" id="clock"><b id="cbar"></b></div><div class="secs" id="secs" aria-live="off"></div>
+      <div class="msg" id="msg" role="status"></div>
+      <div class="row"><button class="btn ghost" id="quit">I’m stuck, end game</button></div>
+    </div>
+    <aside class="side"><div class="sart">${ART[G.sp]}</div><h3>Your chain</h3>${chainHTML()}</aside>
+  </div></div>`;
+  const q=$('q'), sug=$('sug'); let hits=[], hl=0;
+  const draw=()=>{ sug.innerHTML = hits.map((i,k)=>`<button role="option" data-i="${i}" class="${k===hl?'hl':''}">${esc(D.P[i][0])}<small>${esc(D.P[i][2])} · ${esc(D.P[i][1])}</small></button>`).join(''); sug.classList.toggle('on', hits.length>0);
+    sug.querySelectorAll('button').forEach(b=>b.onmousedown=e=>{e.preventDefault(); answer(+b.dataset.i)}); };
+  q.oninput=()=>{
+    const t=norm(q.value); hl=0;
+    if (t.length<2){hits=[];return draw()}
+    const a=[],b=[],c=[];
+    for (let i=0;i<D.nm.length;i++){const n=D.nm[i]; if(!n.includes(t))continue; if(n.startsWith(t))a.push(i); else if(n.includes(' '+t))b.push(i); else c.push(i); if(a.length>40)break;}
+    const yrs=i=>{const s=String(D.P[i][1]);return +s.slice(-4)-+s.slice(0,4)};
+    const rank=x=>x.sort((i,j)=>(D.P[j][3]-D.P[i][3])||(yrs(j)-yrs(i)));
+    hits=[...rank(a),...rank(b),...rank(c)].slice(0,8); draw();
+  };
+  q.onkeydown=e=>{
+    if(e.key==='ArrowDown'){hl=Math.min(hl+1,hits.length-1);draw();e.preventDefault()}
+    else if(e.key==='ArrowUp'){hl=Math.max(hl-1,0);draw();e.preventDefault()}
+    else if(e.key==='Enter'&&hits.length){answer(hits[hl]);e.preventDefault()}
+    else if(e.key==='Escape'){hits=[];draw()}
+  };
+  q.onblur=()=>setTimeout(()=>sug.classList.remove('on'),150);
+  q.focus({preventScroll:true});
+  const run = () => {
+    const left = Math.max(0, TIME - (Date.now() - G.ts)/1000), bar=$('cbar'), sec=$('secs');
+    if (!bar) return stopClock();
+    bar.style.width = (left/TIME*100)+'%'; sec.textContent = `${Math.ceil(left)}s`;
+    $('clock').classList.toggle('low', left < 5);
+    if (left <= 0){ G.over = true; G.timeout = true; save(); results(); }
+  };
+  tick = setInterval(run, 100); run();
+  $('quit').onclick=()=>{ G.over=true; save(); results(); };
+}
+
+function chainHTML(){
+  const D = DATA[G.sp];
+  if (!G.chain.length) return `<p class="empty">Your answers show up here. Fewer moves to beat the computer is better.</p>`;
+  return `<ol class="chain">${G.chain.map((s,i)=>`<li><span class="n">${i+1}</span><div><div class="who">${esc(D.P[s.p][0])}</div><div class="why">${esc(D.label[s.c])}</div></div><span class="pts">${s.t===9?'🏆':s.t===0?'fresh':(s.n?`${s.n} left`:'')}</span></li>`).join('')}</ol>`;
+}
+
+function answer(p){
+  const D = DATA[G.sp], msg = $('msg');
+  const name = D.P[p][0];
+  if (S.usedP.has(p)) return miss(`${name} is already in your chain.`);
+  if (!D.pc[p].has(S.ask)) return miss(`Our records don’t show that ${name} ${D.label[S.ask]}. Try again.`);
+  // valid
+  const usedC = S.usedC, rem = Int32Array.from(S.rem);
+  if (D.P[p][3]) for (const c of D.P[p][4]) rem[c]--;
+  const o = opts(D, p, usedC, rem, true);
+  const step = {p, c:S.ask, pts:0};
+  if (!o.length && !rich(D,p)){ step.t = 0; G.chain.push(step); G.score = scoreOf(G); save(); return play(); }
+  if (!o.length){ step.t = 9; G.chain.push(step); G.won = true; G.over = true; save(); stopClock(); const g0 = G;
+    const m=$('msg'); if(m){ m.className='msg good'; m.textContent='You stumped the computer! Scoring…'; }
+    return ensurePar(g0).then(()=>{ if (g0.par && g0.chain.length < g0.par){ g0.par = g0.chain.length; } g0.pts = pointsFor(g0); g0.score = scoreOf(g0); if (G===g0){ save(); results(); } }); }
+  step.t = minTier(D,o); step.n = o.length;
+  G.chain.push(step); G.score = scoreOf(G); save(); play();
+  const m=$('msg'); m.className='msg good'; m.textContent=`Nice. The computer has ${o.length} thing${o.length===1?'':'s'} left to ask about ${D.P[p][0]}.`;
+}
+function miss(text){
+  G.misses.push(1); save();
+  const m=$('msg'); m.className='msg bad'; m.textContent = text;
+  const q=$('q'); q.value=''; q.focus();
+}
+
+// best answers for each step, and the easiest route to a win
+function bestFor(D, ask, usedC, usedP, rem){
+  const out=[];
+  for (const q of D.members[ask]){
+    if (!D.P[q][3] || usedP.has(q)) continue;
+    const o = opts(D, q, usedC, rem, false);
+    const v = o.length ? 10 - Math.min(o.length,9) : rich(D,q) ? 100 : 0;
+    out.push([v,q,o.length]);
+  }
+  out.sort((a,b)=>b[0]-a[0]);
+  return out.slice(0,3);
+}
+// ---------- par: the fastest win we can find for a game (same for everyone on a daily puzzle) ----------
+// Beam search over the player's choices; the computer's replies are deterministic for a game's seed.
+function simStep(D, g, st, q){
+  const usedC = new Set(st.usedC), usedP = new Set(st.usedP), rem = Int32Array.from(st.rem);
+  usedP.add(q); if (D.P[q][3]) for (const c of D.P[q][4]) rem[c]--;
+  const o = opts(D, q, usedC, rem, true);
+  if (!o.length && rich(D,q)) return {win:true, path: st.path.concat([[st.ask, q]])};
+  const ask = o.length ? computerPick(D, o, g.seed + st.i*7919 + 1, rem) : freshPick(D, usedC, rem, g.seed + st.i*7919 + 1);
+  if (ask == null) return null;
+  usedC.add(ask);
+  return {usedC, usedP, rem, ask, i: st.i+1, path: st.path.concat([[st.ask, q]])};
+}
+async function findPar(D, g, maxDepth=40, W=24, K=6){
+  const keepLV = LV; LV = lvFor(g);
+  let beam = [{usedC:new Set([g.start]), usedP:new Set(), rem:Int32Array.from(D.ncount), ask:g.start, i:0, path:[]}];
+  try{
+    for (let d=0; d<maxDepth && beam.length; d++){
+      const cand = [];
+      for (const st of beam){
+        const local = [];
+        for (const q of D.members[st.ask]){
+          if (!D.P[q][3] || st.usedP.has(q)) continue;
+          const o = opts(D, q, st.usedC, st.rem, false);
+          if (!o.length && rich(D,q)){ const w = simStep(D, g, st, q); if (w && w.win) return w.path; }
+          local.push([o.length, q]);
+        }
+        local.sort((a,b)=>a[0]-b[0]);
+        for (const [n,q] of local.slice(0,K)) cand.push([n, st, q]);
+      }
+      cand.sort((a,b)=>a[0]-b[0]);
+      const next = [], seen = new Set();
+      for (const [n, st, q] of cand){
+        if (next.length >= W) break;
+        const s2 = simStep(D, g, st, q); if (!s2) continue;
+        if (s2.win) return s2.path;
+        const key = s2.ask+'|'+[...s2.usedP].sort((a,b)=>a-b).join(','); if (seen.has(key)) continue; seen.add(key);
+        next.push(s2);
+      }
+      beam = next;
+      LV = keepLV; await new Promise(r=>setTimeout(r,0)); LV = lvFor(g);
+    }
+  } finally { LV = keepLV; }
+  return null;
+}
+
+function easiest(D, g){
+  const usedC=new Set([g.start]), rem=Int32Array.from(D.ncount), cand=[];
+  for (const q of D.members[g.start]){ if(!D.P[q][3]) continue; const o=opts(D,q,usedC,rem,false); if(!o.length){ if(rich(D,q)) return {one:q}; continue; } cand.push([o.length,q,o]); }
+  cand.sort((a,b)=>a[0]-b[0]);
+  for (const [,q,o] of cand.slice(0,250)){
+    const branch=prefGroup(D,o);
+    for (const c of D.P[q][4]) if (D.P[q][3]) rem[c]--;
+    const answers=[]; let ok=true;
+    for (const b of branch){
+      const u2=new Set([g.start,b]); let found=-1;
+      for (const r of D.members[b]){ if(r===q||!D.P[r][3]) continue; if(rich(D,r)&&!opts(D,r,u2,rem,false).length){found=r;break} }
+      if (found<0){ok=false;break} answers.push([b,found]);
+    }
+    for (const c of D.P[q][4]) if (D.P[q][3]) rem[c]++;
+    if (ok) return {two:q, answers};
+  }
+  return {none: cand.length?cand[0][1]:null};
+}
+
+async function postScore(){
+  if (!db || !uid || G.mode!=='daily') return null;
+  const key = `m|${todayKey()}|${G.sp}|${G.lv}`;
+  try{
+    const ref = db.doc('scores/'+uid);
+    const snap = await ref.get();
+    const cur = snap.exists ? {...(snap.data().r||{})} : {};
+    if (cur[key] !== G.score){ cur[key]=G.score; await ref.set({r:cur}); }
+    const all = await db.collection('scores').get();
+    const vals = []; all.docs.forEach(d=>{const v=(d.data().r||{})[key]; if(typeof v==='number') vals.push(v)});
+    return vals;
+  }catch(e){ return null }
+}
+
+function stats(sp, lv){
+  let played=0,wins=0,best=null,streak=0,run=true;
+  const d=new Date();
+  for (let i=0;i<400;i++){ const k=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+    const r=store.get(`daily:${sp}:${lv}:${k}`,null), done=!!(r&&r.over);
+    if(done){played++; if(r.won){wins++; best=Math.max(best||0, r.pts||0);}}
+    if(run){ if(done) streak++; else if(i>0) run=false; }
+    d.setDate(d.getDate()-1); }
+  return {played,wins,best,streak};
+}
+
+function results(){
+  stopClock();
+  const D = DATA[G.sp], sp=G.sp, lg=SP[sp].lg; LV = lvFor(G); S = derive(G);
+  const st = stats(sp, G.lv);
+  if (G.won && G.pts == null){ G.pts = pointsFor(G); G.score = scoreOf(G); save(); }
+  const head = G.won ? `You beat the computer in ${movesTxt(G.chain.length)}!` : G.timeout ? 'Time\u2019s up. The computer survived.' : 'The computer survived.';
+  const sub = G.won ? (G.par ? (G.chain.length<=G.par ? `That’s the fastest possible win. Perfect score.` : `The fastest possible win was ${movesTxt(G.par)}. Every extra move costs you points.`) : `Nobody had found a win in this puzzle. Perfect score.`) : `You got ${movesTxt(G.chain.length)} in without stumping it, so no points this time.`;
+  $('main').innerHTML = `<div class="wrap"><div class="board result">
+    <div class="head"><div class="big">${(G.pts||0).toLocaleString()}<small style="display:block;font:800 14px/1.2 Inter,sans-serif;color:var(--mute)">points</small></div><div><span class="pill">${LV.name}</span><h2 style="margin-top:6px">${head}</h2><p class="small" style="font-size:15px;margin:6px 0 0">${sub}</p><p class="pct" id="pct">${G.mode==='daily'?'Comparing with other players…':'Unlimited games don’t count toward rankings.'}</p></div></div>
+    ${shareHTML()}<div class="row" style="margin-top:14px">${G.mode==='free'?`<button class="btn ghost" id="again">New unlimited game</button>`:`<button class="btn ghost" id="free">Play unlimited</button>`}<a class="btn ghost" href="#">Other sports</a></div>
+    ${G.mode==='daily'?`<div class="stats"><div><b>${st.played}</b><span>Played</span></div><div><b>${st.wins}</b><span>Wins</span></div><div><b>${st.streak}</b><span>Streak</span></div><div><b>${st.best==null?'—':st.best.toLocaleString()}</b><span>Best score</span></div></div>`:''}
+    <h3>Fastest win</h3><div class="route" id="route"><p class="small">Working it out…</p></div>
+    <h3>Best answers at each step</h3><ul class="best">${S.steps.map((s,i)=>{
+      const b = bestFor(D, s.ask, new Set(s.usedC), new Set(s.usedP), remAt(G,i));
+      return `<li><div class="q">${i+1}. Name a player who ${esc(D.label[s.ask])}. You said <b>${esc(D.P[G.chain[i].p][0])}</b>.</div><div class="a">${b.map(([v,q,n])=>`<span class="${v===100?'w':''}">${esc(D.P[q][0])}${v===100?' · instant win':` · ${n} comeback${n===1?'':'s'} left`}</span>`).join('')||'<span>No better answer</span>'}</div></li>`;}).join('') || '<li class="small">No answers this time.</li>'}</ul>
+    ${G.mode==='daily'?lockHTML():''}
+  </div></div>`;
+  bindShare();
+  if ($('again')) $('again').onclick = ()=>{ unlocked ? startFree(sp, G.lv) : null; };
+  if ($('free')) $('free').onclick = ()=>{ if(unlocked){ startFree(sp, G.lv); } else { const l=$('lock'); l&&l.scrollIntoView({behavior:'smooth',block:'center'}); } };
+  bindLock();
+  setTimeout(()=>{
+    const el=$('route'); if(!el) return;
+    ensurePar(G).then(r=>{ const el=$('route'); if(!el) return;
+      if (!r.n){ el.innerHTML = '<p class="small">We couldn’t find a guaranteed win in this puzzle.</p>'; return; }
+      el.innerHTML = r.path.map(([a,q],i)=>`<div><b>${i+1}</b><span>Name a player who ${esc(D.label[a])}: <strong>${esc(D.P[q][0])}</strong>${i===r.path.length-1?'. The computer has nothing left to ask. Win.':''}</span></div>`).join('');
+    });
+  }, 30);
+  if (G.mode==='daily') postScore().then(vals=>{
+    const el=$('pct'); if(!el) return;
+    if (!vals){ el.textContent='Player rankings are coming soon.'; return; }
+    const others = vals.length-1;
+    if (others<=0){ el.textContent='You’re the first to finish today’s '+lg+' '+LV.name+' puzzle.'; return; }
+    const below = vals.filter(v=>v<G.score).length;
+    el.textContent = `You did better than ${Math.round(below/others*100)}% of ${others} other ${LV.name} player${others===1?'':'s'} today.`;
+  });
+}
+// ---------- share card ----------
+const SHARE_URL = /claude\.ai|claudeusercontent/.test(location.host) ? 'https://claude.ai/artifact/9iJyH5UrwG1aUEiWGdj2Pp' : location.origin + '/';
+const TAGLINE = 'Think you can beat me? First you got to beat the computer.';
+const CARD = {
+  football:{a:'#0b2a14',b:'#1f6b34',stripe:'rgba(255,255,255,.07)',acc:'#ff6a13',acc2:'#ffd23f',ink:'#ffffff',font:"'Saira Condensed'"},
+  basketball:{a:'#2a1a0c',b:'#c98b4f',stripe:'rgba(0,0,0,.08)',acc:'#ff7a1a',acc2:'#ffe08a',ink:'#ffffff',font:'Bungee'},
+  baseball:{a:'#0d2a16',b:'#2f8139',stripe:'rgba(255,255,255,.06)',acc:'#e2231a',acc2:'#f5f1e6',ink:'#ffffff',font:"'Alfa Slab One'"},
+  hockey:{a:'#0f1f2e',b:'#1f4e9e',stripe:'rgba(255,255,255,.07)',acc:'#d2232a',acc2:'#e9f3f9',ink:'#ffffff',font:"'Russo One'"}
+};
+const tileOf = s => s.t===9 ? 'win' : (s.n||9)<=2 ? 'red' : (s.n||9)<=4 ? 'orange' : 'green';
+function shareText(){
+  const lg = SP[G.sp].lg, em = {win:'🏆',red:'🟥',orange:'🟧',green:'🟩'};
+  const tiles = G.chain.map(s=>em[tileOf(s)]).join('');
+  return `${SP[G.sp].em} BALL KNOWLEDGE · ${lg} ${LV.name}${G.mode==='daily'?' · Daily #'+(G.day+1):''}\n`+
+    `${G.won?`🏆 ${(G.pts||0).toLocaleString()} pts · beat the computer in ${movesTxt(G.chain.length)}${G.par?` (fastest possible: ${G.par})`:''}`:`😤 0 pts · the computer survived my ${G.chain.length}-move chain`}\n${tiles}${G.timeout?' ⏱️':''}\n\n${TAGLINE}\n${SHARE_URL}`;
+}
+async function drawCard(){
+  const T = CARD[G.sp], W = 1080, H = 1350, c = document.createElement('canvas'); c.width = W; c.height = H;
+  const x = c.getContext('2d'), F = (sz, f) => `${sz}px ${f||T.font}, Impact, sans-serif`;
+  try { await Promise.all([document.fonts.load(F(200)), document.fonts.load('800 40px Inter'), document.fonts.load('600 40px Inter')]); } catch(e){}
+  const g = x.createLinearGradient(0,0,0,H); g.addColorStop(0,T.a); g.addColorStop(1,T.b); x.fillStyle = g; x.fillRect(0,0,W,H);
+  x.save(); x.fillStyle = T.stripe; for (let i=-H;i<W;i+=120){ x.beginPath(); x.moveTo(i,0); x.lineTo(i+60,0); x.lineTo(i+60+H*.6,H); x.lineTo(i+H*.6,H); x.fill(); } x.restore();
+  x.fillStyle = T.acc; x.fillRect(0,0,W,18); x.fillRect(0,H-18,W,18);
+  x.textAlign = 'left'; x.fillStyle = T.ink; x.font = F(64); x.fillText('BALL KNOWLEDGE', 70, 140);
+  x.font = '600 34px Inter, sans-serif'; x.fillStyle = 'rgba(255,255,255,.85)';
+  x.fillText(`${SP[G.sp].lg} · ${LV.name}${G.mode==='daily'?' · Daily #'+(G.day+1):' · Unlimited'}`, 72, 195);
+  // score
+  x.textAlign = 'center'; x.fillStyle = T.acc2; x.font = F(300); x.fillText((G.pts||0).toLocaleString(), W/2, 560);
+  x.font = '800 40px Inter, sans-serif'; x.fillStyle = T.ink; x.fillText('POINTS', W/2, 625);
+  // badge
+  const badge = G.won ? `BEAT IT IN ${G.chain.length} MOVE${G.chain.length===1?'':'S'}` : 'THE COMPUTER SURVIVED';
+  x.font = F(56); const bw = x.measureText(badge).width + 80;
+  x.fillStyle = T.acc; roundRect(x, (W-bw)/2, 670, bw, 92, 46); x.fill();
+  x.fillStyle = '#fff'; x.fillText(badge, W/2, 735);
+  // tiles
+  const cols = { win:'#ffd23f', red:'#ff4d4d', orange:'#ff9f1a', green:'#38d27a' };
+  const n = Math.min(G.chain.length, 40), per = Math.min(n, 10) || 1, sz = 64, gap = 14;
+  const rowsN = Math.ceil(n/per), startY = 810;
+  for (let i=0;i<n;i++){ const r=Math.floor(i/per), k=i%per, inRow=Math.min(per, n-r*per), x0=(W-(inRow*sz+(inRow-1)*gap))/2;
+    x.fillStyle = cols[tileOf(G.chain[i])]; roundRect(x, x0+k*(sz+gap), startY+r*(sz+gap), sz, sz, 12); x.fill(); }
+  // tagline
+  const ty = startY + rowsN*(sz+gap) + 90;
+  x.fillStyle = T.ink; x.font = F(70); x.fillText('Think you can beat me?', W/2, Math.max(ty, 1100));
+  x.font = '600 40px Inter, sans-serif'; x.fillStyle = T.acc2; x.fillText('First you got to beat the computer.', W/2, Math.max(ty, 1100) + 64);
+  x.font = '600 28px Inter, sans-serif'; x.fillStyle = 'rgba(255,255,255,.7)'; x.fillText(new Date().toLocaleDateString(undefined,{month:'long',day:'numeric',year:'numeric'}), W/2, H-60);
+  return await new Promise(r => c.toBlob(r, 'image/png'));
+}
+function roundRect(x, X, Y, w, h, r){ x.beginPath(); x.moveTo(X+r,Y); x.arcTo(X+w,Y,X+w,Y+h,r); x.arcTo(X+w,Y+h,X,Y+h,r); x.arcTo(X,Y+h,X,Y,r); x.arcTo(X,Y,X+w,Y,r); x.closePath(); }
+function shareHTML(){
+  return `<div class="sharebox"><img id="card" alt="Your score card" hidden>
+    <div class="shbtns"><button class="btn" id="shNative">Share</button>
+    <a class="btn ghost" id="shSms" target="_blank" rel="noopener">Text it</a>
+    <a class="btn ghost" id="shX" target="_blank" rel="noopener">Post on X</a>
+    <a class="btn ghost" id="shWa" target="_blank" rel="noopener">WhatsApp</a>
+    <a class="btn ghost" id="shFb" target="_blank" rel="noopener">Facebook</a>
+    <button class="btn ghost" id="shSave">Save image</button>
+    <button class="btn ghost" id="shCopy">Copy</button></div>
+    <div id="copied" class="small" role="status"></div></div>`;
+}
+async function bindShare(){
+  const text = shareText(), msg = $('copied');
+  const isApple = /iPhone|iPad|Macintosh/.test(navigator.userAgent);
+  $('shSms').href = `sms:${isApple?'&':'?'}body=${encodeURIComponent(text)}`;
+  $('shX').href = `https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}`;
+  $('shWa').href = `https://wa.me/?text=${encodeURIComponent(text)}`;
+  $('shFb').href = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(SHARE_URL)}&quote=${encodeURIComponent(text)}`;
+  let blob = null;
+  try { blob = await drawCard(); const img = $('card'); if (img && blob){ img.src = URL.createObjectURL(blob); img.hidden = false; } } catch(e){}
+  const file = blob ? new File([blob], 'ball-knowledge.png', {type:'image/png'}) : null;
+  const nat = $('shNative');
+  if (!nat) return;
+  if (!navigator.share) nat.hidden = true;
+  nat.onclick = async()=>{
+    try{
+      if (file && navigator.canShare && navigator.canShare({files:[file]})) await navigator.share({files:[file], text});
+      else await navigator.share({text});
+    }catch(e){ if (e && e.name!=='AbortError') msg.textContent='Your browser blocked the share sheet here. Use Text it, or Save image and Copy.'; }
+  };
+  $('shCopy').onclick = async()=>{
+    try{ await navigator.clipboard.writeText(text); msg.textContent='Copied. Paste it in the group chat.'; }
+    catch(e){ msg.innerHTML='<textarea class="copybox" id="cb" readonly></textarea>'; $('cb').value=text; $('cb').select(); }
+  };
+  $('shSave').onclick = async()=>{
+    if (!blob) return;
+    try{ const dl = await window.claude?.use?.('downloads'); if (dl){ await dl.save({filename:'ball-knowledge.png', data:blob}); msg.textContent='Saved.'; return; } }catch(e){}
+    const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='ball-knowledge.png'; document.body.appendChild(a); a.click(); a.remove();
+  };
+}
+
+// ---------- multiplayer ----------
+// One player hosts; the host's page is the referee. Game state travels in the host's room presence
+// (absolute state, re-sent on every change), and each player's moves travel in their own presence.
+const MP_TIME = 15000, MPORD = {3:0,4:1,2:2,1:3,5:4};
+let MP = null; // {sp, code, r, me, host, st, seen, off, nm, ticker, unsub}
+const mpCode = () => Array.from({length:4},()=>'ABCDEFGHJKLMNPQRSTUVWXYZ'[Math.floor(Math.random()*24)]).join('');
+async function getRoom(){
+  try { const r = await window.claude?.use?.('room'); if (r) return r; } catch(e){}
+  if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) return localRoom();   // local testing only
+  return null;
+}
+function localRoom(){   // BroadcastChannel stand-in with the same calls, for testing outside claude.ai
+  const me = Math.random().toString(36).slice(2,10);
+  return { join: async(name)=>{
+    const ch = new BroadcastChannel('bk-'+name), peers = new Map(), subs = new Set();
+    let mine = {}; const fire = ()=>{ const list=[...peers.values()]; subs.forEach(f=>f({peers:list,joined:[],left:[],updated:[]})); };
+    const self = ()=>({peer:me,by:null,isMe:true,sameTab:true,kind:'viewer',guest:false,presence:mine,updatedAt:Date.now()});
+    peers.set(me, self());
+    ch.onmessage = e=>{ const d=e.data; if(d.t==='p'){ peers.set(d.peer,{peer:d.peer,by:null,isMe:false,sameTab:false,kind:'viewer',guest:false,presence:d.p,updatedAt:Date.now()}); fire(); }
+      if(d.t==='hello') ch.postMessage({t:'p',peer:me,p:mine}); if(d.t==='bye'){ peers.delete(d.peer); fire(); } };
+    addEventListener('beforeunload',()=>ch.postMessage({t:'bye',peer:me}));
+    ch.postMessage({t:'hello'});
+    return { name, presence: async patch=>{ mine={...mine}; for(const k in patch){ if(patch[k]===null) delete mine[k]; else mine[k]=patch[k]; } peers.set(me,self()); ch.postMessage({t:'p',peer:me,p:mine}); fire(); },
+      peers: ()=>[...peers.values()], onPeers: f=>{ subs.add(f); setTimeout(fire,0); return ()=>subs.delete(f); },
+      connected: ()=>true, leave: async()=>{ ch.postMessage({t:'bye',peer:me}); ch.close(); } };
+  }};
+}
+function mpLobby(sp, msg){
+  stopClock(); mpLeave();
+  document.body.dataset.s = sp;
+  const nm = store.get('mpname','');
+  $('main').innerHTML = `<div class="wrap"><div class="board intro mp">
+    <span class="pill">${SP[sp].lg} · Multiplayer</span>
+    <h2 style="margin-top:12px">Play your friends</h2>
+    <p>Take turns. Name a player who fits, then pick something about your player for the next person. The computer is the referee: your player has to really fit, and no player or category can be used twice. Can’t name someone in 15 seconds? You’re out. Last one standing wins.</p>
+    <label class="lbl" for="mpn">Your name</label>
+    <div class="field"><input id="mpn" maxlength="16" placeholder="What should we call you?" value="${esc(nm)}" autocomplete="nickname"></div>
+    <div class="row"><button class="btn big" id="mpNew">Create a room</button></div>
+    <div class="row joinrow"><div class="field code"><input id="mpc" maxlength="4" placeholder="CODE" aria-label="Room code" autocapitalize="characters" spellcheck="false"></div><button class="btn ghost" id="mpJoin">Join room</button></div>
+    <p class="msg bad" id="mpmsg" role="status">${msg?esc(msg):''}</p>
+    <div class="row"><a class="btn ghost" href="#${sp}">Back to the daily game</a></div>
+  </div></div>`;
+  const go = async(code, host)=>{
+    const n = $('mpn').value.trim().slice(0,16);
+    if (!n){ $('mpmsg').textContent='Add your name first.'; $('mpn').focus(); return; }
+    store.set('mpname', n);
+    if (!/^[A-Z]{4}$/.test(code)){ $('mpmsg').textContent='Room codes are 4 letters.'; return; }
+    $('mpmsg').textContent='Connecting…';
+    const room = await getRoom();
+    if (!room){ $('mpmsg').textContent='Online multiplayer is coming soon.'; return; }
+    let r; try { r = await room.join(`bk-${sp}-${code.toLowerCase()}`); } catch(e){ $('mpmsg').textContent='Couldn’t open that room. Try again in a moment.'; return; }
+    mpStart(sp, code, r, n, host);
+  };
+  $('mpNew').onclick = ()=>go(mpCode(), true);
+  $('mpJoin').onclick = ()=>go($('mpc').value.trim().toUpperCase(), false);
+  $('mpc').onkeydown = e=>{ if(e.key==='Enter') $('mpJoin').click(); };
+}
+function mpLeave(){
+  if (!MP) return;
+  clearInterval(MP.ticker); try{ MP.unsub && MP.unsub(); }catch(e){} try{ MP.r.leave(); }catch(e){}
+  MP = null;
+}
+function mpStart(sp, code, r, nm, host){
+  MP = { sp, code, r, nm, host, st:null, seen:{}, seq:0, off:0, me:null, hostPeer:null, since:Date.now() };
+  const D = DATA[sp];
+  if (host) MP.st = { v:1, ph:'lobby', pl:[], tn:0, sg:'n', ask:-1, cur:-1, uc:[], up:[], ch:[], now:Date.now(), dl:0, win:-1, ev:'' };
+  r.presence({ nm, role: host?'host':'player', mv:null, st: host?MP.st:null, t: MP.since });
+  MP.unsub = r.onPeers(()=>mpSync());
+  MP.ticker = setInterval(()=>{ if(MP && MP.host) mpHostTick(); mpClock(); }, 250);
+  mpSync();
+}
+function mpPeers(){ return MP ? MP.r.peers() : []; }
+function mpSync(){
+  if (!MP) return;
+  const ps = mpPeers(), me = ps.find(p=>p.sameTab); if (me) MP.me = me.peer;
+  if (MP.host){
+    const st = MP.st;
+    if (st.ph==='lobby'){
+      const pl = ps.filter(p=>p.presence && typeof p.presence.nm==='string' && p.presence.nm).sort((a,b)=>(a.presence.t||0)-(b.presence.t||0)).slice(0,8)
+        .map(p=>[p.peer, String(p.presence.nm).slice(0,16), 0]);
+      if (JSON.stringify(pl)!==JSON.stringify(st.pl)){ st.pl = pl; mpPush(); }
+    } else {
+      for (const p of ps){ const mv = p.presence && p.presence.mv; if (mv && typeof mv.n==='number' && mv.n > (MP.seen[p.peer]||0)){ MP.seen[p.peer]=mv.n; mpApply(p.peer, mv); } }
+      // players who left are out
+      let changed = false;
+      st.pl.forEach(pl=>{ if (!pl[2] && !ps.some(p=>p.peer===pl[0])){ pl[2]=1; changed=true; st.ev=`${pl[1]} left the room.`; } });
+      if (changed){ mpAfterOut(); mpPush(); }
+    }
+  } else {
+    const hosts = ps.filter(p=>p.presence && p.presence.role==='host' && p.presence.st).sort((a,b)=>(a.presence.t||0)-(b.presence.t||0));
+    const h = hosts[0];
+    if (h){ MP.hostPeer = h.peer; const st = h.presence.st; if (!MP.st || st.v !== MP.st.v){ MP.off = Date.now() - st.now; } MP.st = st; MP.lost = 0; }
+    else if (MP.st) { MP.lost = MP.lost || Date.now(); }
+  }
+  mpRender();
+}
+function mpPush(){ if(!MP||!MP.host) return; MP.st.v++; MP.st.now = Date.now(); MP.r.presence({ st: {...MP.st, ch: MP.st.ch.slice(-40)} }); mpRender(); }
+const mpAlive = st => st.pl.map((p,i)=>p[2]?-1:i).filter(i=>i>=0);
+function mpNext(st, from){ const n = st.pl.length; for (let k=1;k<=n;k++){ const i=(from+k)%n; if(!st.pl[i][2]) return i; } return -1; }
+function mpPickable(D, st, p){
+  const uc = new Set(st.uc), up = new Set(st.up);
+  return D.P[p][4].filter(c=>{ if (uc.has(c) || !TIER[D.type[c]]) return false; for (const q of D.members[c]) if (!up.has(q) && D.P[q][3]) return true; return false; })
+    .sort((a,b)=>MPORD[TIER[D.type[a]]]-MPORD[TIER[D.type[b]]] || D.ncount[a]-D.ncount[b]);
+}
+function mpFresh(D, st){
+  const uc = new Set(st.uc), ok=[]; for (let c=0;c<D.C;c++){ const t=TIER[D.type[c]]; if(!uc.has(c)&&t&&t<=2&&D.ncount[c]>=25) ok.push(c); }
+  return ok[Math.floor(Math.random()*ok.length)];
+}
+function mpApply(peer, mv){   // host only: referee one move
+  const st = MP.st, D = DATA[MP.sp];
+  if (st.ph!=='play') { if (mv.k==='again' && peer===MP.me) {} return; }
+  const turn = st.pl[st.tn]; if (!turn || turn[0]!==peer) return;
+  if (st.sg==='n' && mv.k==='name'){
+    const q = mv.v|0; if (!(q>=0 && q<D.P.length) || st.up.includes(q) || !D.pc[q].has(st.ask)) return;
+    st.up.push(q); st.cur = q; st.ch.push([st.tn, q, st.ask]); st.ev = '';
+    if (!mpPickable(D, st, q).length){ const c = mpFresh(D, st); st.uc.push(c); st.ask = c; st.ev = `Nothing left to ask about ${D.P[q][0]}, so the computer picked a fresh category.`; st.tn = mpNext(st, st.tn); st.sg='n'; }
+    else st.sg = 'p';
+    st.dl = Date.now() + MP_TIME; mpPush();
+  } else if (st.sg==='p' && mv.k==='pick'){
+    const c = mv.v|0; if (!mpPickable(D, st, st.cur).includes(c)) return;
+    st.uc.push(c); st.ask = c; st.sg = 'n'; st.tn = mpNext(st, st.tn); st.dl = Date.now() + MP_TIME; st.ev=''; mpPush();
+  }
+}
+function mpAfterOut(){
+  const st = MP.st, alive = mpAlive(st);
+  if (alive.length <= 1){ st.ph='over'; st.win = alive.length ? alive[0] : -1; return; }
+  if (st.pl[st.tn][2]){ st.tn = mpNext(st, st.tn); st.sg = 'n'; st.dl = Date.now() + MP_TIME; }
+}
+function mpHostTick(){
+  const st = MP.st, D = DATA[MP.sp];
+  if (st.ph!=='play' || Date.now() < st.dl) return;
+  if (st.sg==='n'){ const p = st.pl[st.tn]; p[2]=1; st.ev = `${p[1]} ran out of time.`; mpAfterOut(); if (st.ph==='play') st.dl = Date.now()+MP_TIME; }
+  else { const opts = mpPickable(D, st, st.cur); const c = opts.length ? opts[Math.floor(Math.random()*opts.length)] : mpFresh(D, st);
+    st.uc.push(c); st.ask=c; st.sg='n'; st.tn=mpNext(st, st.tn); st.dl=Date.now()+MP_TIME; st.ev=`Time ran out on the pick, so the computer chose.`; }
+  mpPush();
+}
+function mpMove(k, v){
+  if (!MP) return;
+  if (MP.host) return mpApply(MP.me, {k, v});
+  MP.seq++; MP.r.presence({ mv: { n: MP.seq, k, v } });
+  MP.pending = true; mpRender();
+}
+function mpBegin(){
+  const st = MP.st, D = DATA[MP.sp];
+  if (st.pl.length < 2) return;
+  const T = openers(D,'team'), C = openers(D,'col'), all = T.concat(C);
+  st.pl.forEach(p=>p[2]=0);
+  Object.assign(st, { ph:'play', tn:0, sg:'n', ask: all[Math.floor(Math.random()*all.length)], cur:-1, uc:[], up:[], ch:[], win:-1, ev:'', dl: Date.now()+MP_TIME+3000 });
+  st.uc.push(st.ask); MP.seen = {}; mpPeers().forEach(p=>{ const mv=p.presence&&p.presence.mv; if(mv&&typeof mv.n==='number') MP.seen[p.peer]=mv.n; });
+  mpPush();
+}
+function mpLeft(){ const st = MP.st; return Math.max(0, (st.dl - (MP.host ? Date.now() : Date.now() - MP.off))/1000); }
+function mpClock(){
+  if (!MP || !MP.st || MP.st.ph!=='play') return;
+  const left = mpLeft(), bar=$('cbar'), sec=$('secs'); if (!bar) return;
+  bar.style.width = Math.min(100, left/(MP_TIME/1000)*100)+'%'; sec.textContent = `${Math.ceil(left)}s`; $('clock').classList.toggle('low', left<5);
+  if (!MP.host && MP.lost && Date.now()-MP.lost > 8000) mpRender();
+}
+let mpKey = '';
+function mpRender(){
+  if (!MP) return;
+  const st = MP.st, D = DATA[MP.sp], lg = SP[MP.sp].lg;
+  if (!st){ if (!$('mpwait')) $('main').innerHTML = `<div class="wrap"><div class="board intro mp" id="mpwait"><span class="pill">Room ${MP.code}</span><h2 style="margin-top:12px">Looking for the host…</h2><p>If nobody created room ${MP.code}, go back and create one.</p><div class="row"><button class="btn ghost" id="mpBack">Back</button></div></div></div>`, $('mpBack').onclick=()=>mpLobby(MP.sp); return; }
+  if (!MP.host && MP.lost && Date.now()-MP.lost > 8000){ const sp=MP.sp; mpLobby(sp, 'The host left, so the game ended.'); return; }
+  const key = `${st.v}|${MP.pending?1:0}`; if (key===mpKey && $('mpboard')) return; mpKey = key;
+  const myIdx = st.pl.findIndex(p=>p[0]===MP.me), turn = st.pl[st.tn], mine = st.ph==='play' && turn && turn[0]===MP.me;
+  MP.pending = false;
+  const chips = st.pl.map((p,i)=>`<span class="chip${st.ph==='play'&&i===st.tn?' on':''}${p[2]?' out':''}">${esc(p[1])}${p[0]===MP.me?' (you)':''}</span>`).join('') || '<span class="small">Nobody yet</span>';
+  const log = st.ch.slice().reverse().slice(0,30).map(([t,q,c])=>`<li><span class="n">${esc((st.pl[t]||['',''])[1])}</span><div><div class="who">${esc(D.P[q][0])}</div><div class="why">${esc(D.label[c])}</div></div></li>`).join('');
+  let body = '';
+  if (st.ph==='lobby'){
+    body = `<span class="pill">${lg} · Room code</span><div class="roomcode">${MP.code}</div>
+      <p>Send this code to your friends. They open Ball Knowledge, go to ${SP[MP.sp].name}, tap Multiplayer and join ${MP.code}.</p>
+      <h3>Players</h3><div class="chips">${chips}</div>
+      ${MP.host?`<div class="row"><button class="btn big" id="mpGo" ${st.pl.length<2?'disabled':''}>${st.pl.length<2?'Waiting for players…':'Start the game'}</button></div>`:`<p class="small">Waiting for the host to start.</p>`}`;
+  } else if (st.ph==='play'){
+    const who = esc(turn[1]);
+    if (st.sg==='n'){
+      body = `<div class="chips">${chips}</div>
+        <p class="ask">${st.ch.length?`${esc((st.pl[st.ch[st.ch.length-1][0]]||['',''])[1])} picked:`:'Opener:'}</p>
+        <h2 class="cat">${mine?'Name a player who':`${who}, name a player who`} <em>${esc(D.label[st.ask])}</em></h2>
+        ${mine?`<div class="field"><input id="q" placeholder="Start typing a player’s name" autocomplete="off" spellcheck="false" aria-label="Player name"><div class="sug" id="sug" role="listbox"></div></div>`:`<p class="because">${who} is thinking…</p>`}`;
+    } else {
+      const p = st.cur, opts = mine ? mpPickable(D, st, p) : [];
+      body = `<div class="chips">${chips}</div>
+        <p class="ask">${who} named <b>${esc(D.P[p][0])}</b>. ✔ The computer agrees.</p>
+        <h2 class="cat">${mine?`Now pick what the next player has to match`:`${who} is picking a category…`}</h2>
+        ${mine?`<p class="because">The most interesting picks are at the top. Anything you pick is something true about ${esc(D.P[p][0])}.</p><div class="picks">${opts.map(c=>`<button class="pick t${TIER[D.type[c]]}" data-c="${c}">${esc(D.label[c])}<small>${TNAME[TIER[D.type[c]]]}</small></button>`).join('')}</div>`:''}`;
+    }
+    body += `<div class="clock" id="clock"><b id="cbar"></b></div><div class="secs" id="secs"></div><div class="msg" id="msg" role="status">${esc(st.ev||'')}</div>`;
+  } else {
+    const w = st.pl[st.win];
+    body = `<span class="pill">${lg} · Room ${MP.code}</span><h2 style="margin-top:12px">${w?`${esc(w[1])} wins!`:'Game over'}</h2>
+      <p>${st.ev?esc(st.ev)+' ':''}The chain went ${st.ch.length} players deep.</p><div class="chips">${chips}</div>
+      ${MP.host?`<div class="row"><button class="btn big" id="mpAgain">Play again</button></div>`:`<p class="small">Waiting for the host to start another game.</p>`}`;
+  }
+  $('main').innerHTML = `<div class="wrap"><div class="game"><div class="board mp" id="mpboard">${body}
+    <div class="row"><button class="btn ghost" id="mpQuit">Leave room</button></div></div>
+    <aside class="side"><div class="sart">${ART[MP.sp]}</div><h3>The chain</h3>${log?`<ol class="chain mpchain">${log}</ol>`:'<p class="empty">Players and categories show up here.</p>'}</aside></div></div>`;
+  $('mpQuit').onclick = ()=>{ const sp=MP.sp; mpLeave(); location.hash = '#'+sp; route(); };
+  if ($('mpGo')) $('mpGo').onclick = mpBegin;
+  if ($('mpAgain')) $('mpAgain').onclick = ()=>{ const st=MP.st; st.ph='lobby'; mpSync(); mpBegin(); };
+  document.querySelectorAll('.pick').forEach(b=>b.onclick=()=>{ document.querySelectorAll('.pick').forEach(x=>x.disabled=true); mpMove('pick', +b.dataset.c); });
+  if ($('q')) searchBox($('q'), $('sug'), D, i=>{
+    if (st.up.includes(i)) return mpMsg(`${D.P[i][0]} has already been used.`);
+    if (!D.pc[i].has(st.ask)) return mpMsg(`Our records don’t show that ${D.P[i][0]} ${D.label[st.ask]}. Try again.`);
+    $('q').disabled = true; mpMove('name', i);
+  });
+  mpClock();
+}
+function mpMsg(t){ const m=$('msg'); if(m){ m.className='msg bad'; m.textContent=t; } const q=$('q'); if(q){ q.value=''; q.focus(); } }
+function searchBox(q, sug, D, pick){
+  let hits=[], hl=0;
+  const draw=()=>{ sug.innerHTML = hits.map((i,k)=>`<button role="option" data-i="${i}" class="${k===hl?'hl':''}">${esc(D.P[i][0])}<small>${esc(D.P[i][2])} · ${esc(D.P[i][1])}</small></button>`).join(''); sug.classList.toggle('on', hits.length>0);
+    sug.querySelectorAll('button').forEach(b=>b.onmousedown=e=>{e.preventDefault(); pick(+b.dataset.i)}); };
+  q.oninput=()=>{ const t=norm(q.value); hl=0; if(t.length<2){hits=[];return draw()}
+    const a=[],b=[],c=[]; for (let i=0;i<D.nm.length;i++){const n=D.nm[i]; if(!n.includes(t))continue; if(n.startsWith(t))a.push(i); else if(n.includes(' '+t))b.push(i); else c.push(i); if(a.length>40)break;}
+    const yrs=i=>{const s=String(D.P[i][1]);return +s.slice(-4)-+s.slice(0,4)}; const rank=x=>x.sort((i,j)=>(D.P[j][3]-D.P[i][3])||(yrs(j)-yrs(i)));
+    hits=[...rank(a),...rank(b),...rank(c)].slice(0,8); draw(); };
+  q.onkeydown=e=>{ if(e.key==='ArrowDown'){hl=Math.min(hl+1,hits.length-1);draw();e.preventDefault()} else if(e.key==='ArrowUp'){hl=Math.max(hl-1,0);draw();e.preventDefault()}
+    else if(e.key==='Enter'&&hits.length){pick(hits[hl]);e.preventDefault()} else if(e.key==='Escape'){hits=[];draw()} };
+  q.onblur=()=>setTimeout(()=>sug.classList.remove('on'),150); q.focus({preventScroll:true});
+}
+
+function remAt(g, i){
+  const D = DATA[g.sp], rem = Int32Array.from(D.ncount);
+  for (let k=0;k<i;k++){ const p=g.chain[k].p; if(D.P[p][3]) for(const c of D.P[p][4]) rem[c]--; }
+  return rem;
+}
+route();
+}
+</script>
+</body>
+</html>

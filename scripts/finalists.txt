@@ -1,0 +1,184 @@
+1982|Herschel Walker|Georgia
+1982|John Elway|Stanford
+1982|Eric Dickerson|SMU
+1983|Mike Rozier|Nebraska
+1983|Steve Young|BYU
+1983|Doug Flutie|Boston College
+1984|Doug Flutie|Boston College
+1984|Keith Byars|Ohio State
+1984|Robbie Bosco|BYU
+1984|Bernie Kosar|Miami
+1985|Bo Jackson|Auburn
+1985|Chuck Long|Iowa
+1985|Robbie Bosco|BYU
+1985|Lorenzo White|Michigan State
+1985|Vinny Testaverde|Miami
+1986|Vinny Testaverde|Miami
+1986|Paul Palmer|Temple
+1986|Jim Harbaugh|Michigan
+1986|Brian Bosworth|Oklahoma
+1986|D.J. Dozier|Penn State
+1987|Tim Brown|Notre Dame
+1987|Don McPherson|Syracuse
+1987|Gordon Lockbaum|Holy Cross
+1987|Lorenzo White|Michigan State
+1987|Craig Heyward|Pittsburgh
+1988|Barry Sanders|Oklahoma State
+1988|Rodney Peete|USC
+1988|Troy Aikman|UCLA
+1988|Steve Walsh|Miami
+1988|Major Harris|West Virginia
+1989|Andre Ware|Houston
+1989|Anthony Thompson|Indiana
+1989|Major Harris|West Virginia
+1989|Tony Rice|Notre Dame
+1989|Darian Hagan|Colorado
+1989|Dee Dowis|Air Force
+1989|Emmitt Smith|Florida
+1989|Blair Thomas|Penn State
+1990|Ty Detmer|BYU
+1990|Raghib Ismail|Notre Dame
+1990|Eric Bieniemy|Colorado
+1990|Shawn Moore|Virginia
+1990|David Klingler|Houston
+1991|Desmond Howard|Michigan
+1991|Casey Weldon|Florida State
+1991|Ty Detmer|BYU
+1991|Steve Emtman|Washington
+1992|Gino Torretta|Miami
+1992|Marshall Faulk|San Diego State
+1992|Garrison Hearst|Georgia
+1993|Charlie Ward|Florida State
+1993|Heath Shuler|Tennessee
+1993|David Palmer|Alabama
+1994|Rashaan Salaam|Colorado
+1994|Ki-Jana Carter|Penn State
+1994|Steve McNair|Alcorn State
+1994|Kerry Collins|Penn State
+1994|Jay Barker|Alabama
+1994|Warren Sapp|Miami
+1995|Eddie George|Ohio State
+1995|Tommie Frazier|Nebraska
+1995|Danny Wuerffel|Florida
+1995|Darnell Autry|Northwestern
+1995|Troy Davis|Iowa State
+1996|Danny Wuerffel|Florida
+1996|Troy Davis|Iowa State
+1996|Jake Plummer|Arizona State
+1996|Orlando Pace|Ohio State
+1997|Charles Woodson|Michigan
+1997|Peyton Manning|Tennessee
+1997|Ryan Leaf|Washington State
+1997|Randy Moss|Marshall
+1998|Ricky Williams|Texas
+1998|Michael Bishop|Kansas State
+1998|Cade McNown|UCLA
+1998|Tim Couch|Kentucky
+1999|Ron Dayne|Wisconsin
+1999|Joe Hamilton|Georgia Tech
+1999|Michael Vick|Virginia Tech
+1999|Drew Brees|Purdue
+1999|Chad Pennington|Marshall
+2000|Chris Weinke|Florida State
+2000|Josh Heupel|Oklahoma
+2000|Drew Brees|Purdue
+2000|LaDainian Tomlinson|TCU
+2001|Eric Crouch|Nebraska
+2001|Rex Grossman|Florida
+2001|Ken Dorsey|Miami
+2001|Joey Harrington|Oregon
+2002|Carson Palmer|USC
+2002|Brad Banks|Iowa
+2002|Larry Johnson|Penn State
+2002|Willis McGahee|Miami
+2002|Ken Dorsey|Miami
+2003|Jason White|Oklahoma
+2003|Larry Fitzgerald|Pittsburgh
+2003|Eli Manning|Mississippi
+2003|Chris Perry|Michigan
+2004|Matt Leinart|USC
+2004|Adrian Peterson|Oklahoma
+2004|Jason White|Oklahoma
+2004|Alex Smith|Utah
+2004|Reggie Bush|USC
+2005|Reggie Bush|USC
+2005|Matt Leinart|USC
+2005|Vince Young|Texas
+2006|Troy Smith|Ohio State
+2006|Darren McFadden|Arkansas
+2006|Brady Quinn|Notre Dame
+2007|Tim Tebow|Florida
+2007|Darren McFadden|Arkansas
+2007|Colt Brennan|Hawaii
+2007|Chase Daniel|Missouri
+2008|Sam Bradford|Oklahoma
+2008|Colt McCoy|Texas
+2008|Tim Tebow|Florida
+2009|Mark Ingram|Alabama
+2009|Toby Gerhart|Stanford
+2009|Colt McCoy|Texas
+2009|Ndamukong Suh|Nebraska
+2009|Tim Tebow|Florida
+2010|Cam Newton|Auburn
+2010|Andrew Luck|Stanford
+2010|LaMichael James|Oregon
+2010|Kellen Moore|Boise State
+2011|Robert Griffin III|Baylor
+2011|Andrew Luck|Stanford
+2011|Trent Richardson|Alabama
+2011|Montee Ball|Wisconsin
+2011|Tyrann Mathieu|LSU
+2012|Johnny Manziel|Texas A&M
+2012|Manti Te'o|Notre Dame
+2012|Collin Klein|Kansas State
+2013|Jameis Winston|Florida State
+2013|AJ McCarron|Alabama
+2013|Jordan Lynch|Northern Illinois
+2013|Andre Williams|Boston College
+2013|Johnny Manziel|Texas A&M
+2013|Tre Mason|Auburn
+2014|Marcus Mariota|Oregon
+2014|Melvin Gordon|Wisconsin
+2014|Amari Cooper|Alabama
+2015|Derrick Henry|Alabama
+2015|Christian McCaffrey|Stanford
+2015|Deshaun Watson|Clemson
+2016|Lamar Jackson|Louisville
+2016|Baker Mayfield|Oklahoma
+2016|Jabrill Peppers|Michigan
+2016|Deshaun Watson|Clemson
+2016|Dede Westbrook|Oklahoma
+2017|Baker Mayfield|Oklahoma
+2017|Bryce Love|Stanford
+2017|Lamar Jackson|Louisville
+2018|Kyler Murray|Oklahoma
+2018|Tua Tagovailoa|Alabama
+2018|Dwayne Haskins|Ohio State
+2019|Joe Burrow|LSU
+2019|Jalen Hurts|Oklahoma
+2019|Justin Fields|Ohio State
+2019|Chase Young|Ohio State
+2020|DeVonta Smith|Alabama
+2020|Mac Jones|Alabama
+2020|Trevor Lawrence|Clemson
+2020|Kyle Trask|Florida
+2021|Bryce Young|Alabama
+2021|Aidan Hutchinson|Michigan
+2021|Kenny Pickett|Pittsburgh
+2021|C.J. Stroud|Ohio State
+2022|Caleb Williams|USC
+2022|Max Duggan|TCU
+2022|C.J. Stroud|Ohio State
+2022|Stetson Bennett|Georgia
+2023|Jayden Daniels|LSU
+2023|Michael Penix Jr.|Washington
+2023|Bo Nix|Oregon
+2023|Marvin Harrison Jr.|Ohio State
+2024|Travis Hunter|Colorado
+2024|Ashton Jeanty|Boise State
+2024|Dillon Gabriel|Oregon
+2024|Cam Ward|Miami
+2025|Fernando Mendoza|Indiana
+2025|Diego Pavia|Vanderbilt
+2025|Jeremiyah Love|Notre Dame
+2025|Julian Sayin|Ohio State
