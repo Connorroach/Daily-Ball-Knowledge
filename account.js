@@ -1,0 +1,226 @@
+// Player accounts for the Ball Knowledge website (Supabase auth + score history).
+// Loaded before the game script. Does nothing until config.js has the Supabase URL and publishable key.
+(() => {
+  const C = window.BK_CONFIG || {};
+  const on = !!(C.supabaseUrl && C.supabaseKey && window.supabase && window.supabase.createClient);
+  const sb = on ? window.supabase.createClient(C.supabaseUrl, C.supabaseKey) : null;
+  const $ = id => document.getElementById(id);
+  let A = null, session = null, profile = null, recovering = false;
+
+  const css = document.createElement('style');
+  css.textContent = `
+#acct{display:flex;align-items:center}
+@media(max-width:640px){#acct{margin-left:auto}}
+.acct-b{min-height:38px;padding:0 14px;border-radius:999px;border:2px solid var(--acc);background:transparent;color:#fff;font:700 14px/1 Inter,sans-serif;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;max-width:160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+body[data-s=hockey] .acct-b{color:#fff}
+.acct-b:hover{background:var(--acc);color:#111}
+.am-bg{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:50;display:flex;align-items:center;justify-content:center;padding:16px}
+.am{background:var(--panel);color:var(--cardink);border-radius:18px;padding:24px;width:100%;max-width:400px;box-shadow:0 30px 60px rgba(0,0,0,.5);position:relative}
+.am h2{font:400 28px/1.1 var(--hfont);margin:0 0 6px}
+.am p{margin:0 0 12px;color:var(--mute);font-size:14px}
+.am label{display:block;font-weight:700;font-size:14px;margin:12px 0 4px}
+.am input{width:100%;min-height:48px;padding:10px 14px;border-radius:12px;border:2px solid var(--line);background:rgba(127,127,127,.08);color:var(--cardink);font-size:16px}
+.am input:focus{border-color:var(--acc);outline:none}
+.am .btn{width:100%;margin-top:18px}
+.am .tabs{display:flex;gap:6px;margin-bottom:14px}
+.am .tabs button{flex:1;min-height:40px;border-radius:999px;border:2px solid var(--line);background:none;color:var(--cardink);font-weight:700;cursor:pointer}
+.am .tabs button.on{background:var(--acc);border-color:var(--acc);color:#111}
+.am .x{position:absolute;top:10px;right:12px;background:none;border:0;color:var(--mute);font-size:26px;cursor:pointer;min-width:44px;min-height:44px}
+.am .msg{min-height:20px;margin-top:12px;font-size:14px;font-weight:600}
+.am .msg.bad{color:var(--bad)}.am .msg.good{color:var(--good)}
+.am .link{background:none;border:0;color:var(--acc);font-weight:700;cursor:pointer;padding:10px 0 0;font-size:14px}
+.me h2{font:400 34px/1.1 var(--hfont);margin:0}
+.me h3{font:400 22px/1.1 var(--hfont);margin:24px 0 8px}
+.me .sp{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.me .sp > div{border:2px solid var(--line);border-radius:14px;padding:14px}
+.me .sp h4{margin:0 0 8px;font-size:17px}
+.me table{width:100%;border-collapse:collapse;font-size:14px}
+.me td,.me th{padding:6px 4px;text-align:left;border-bottom:1px solid var(--line)}
+.me th{color:var(--mute);font-weight:600;font-size:12px}
+.me td.n,.me th.n{text-align:right}
+.me .w{color:var(--good);font-weight:800}
+.me .mhd{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.me .tot{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;text-align:center;margin-top:16px}
+.me .tot b{display:block;font:400 28px/1.1 var(--hfont);color:var(--acc)}
+.me .tot span{font-size:12px;color:var(--mute)}
+`;
+  document.head.appendChild(css);
+
+  const esc = s => A ? A.esc(s) : String(s);
+  const SPORTS = ['football', 'basketball', 'baseball', 'hockey'];
+
+  function header() {
+    const el = $('acct'); if (!el) return;
+    if (!on) { el.innerHTML = ''; return; }
+    if (session) el.innerHTML = `<a class="acct-b" href="#me" title="My scores">${esc(profile && profile.username || 'My scores')}</a>`;
+    else { el.innerHTML = `<button class="acct-b" id="acctin">Sign in</button>`; $('acctin').onclick = () => modal('up'); }
+  }
+
+  // ---------- sign in / sign up dialog ----------
+  function close() { const m = $('am'); if (m) m.remove(); }
+  function modal(tab) {
+    close();
+    const wrap = document.createElement('div');
+    wrap.className = 'am-bg'; wrap.id = 'am';
+    const up = tab === 'up', reset = tab === 'reset', newpw = tab === 'newpw';
+    wrap.innerHTML = `<form class="am" novalidate>
+      <button type="button" class="x" aria-label="Close">×</button>
+      ${reset || newpw ? '' : `<div class="tabs"><button type="button" data-t="up" class="${up ? 'on' : ''}">Create account</button><button type="button" data-t="in" class="${up ? '' : 'on'}">Sign in</button></div>`}
+      <h2>${up ? 'Save your scores' : reset ? 'Reset password' : newpw ? 'Choose a new password' : 'Welcome back'}</h2>
+      <p>${up ? 'Keep every daily result, your streaks and your best scores on any device, and see how you rank.' : reset ? 'We’ll email you a link to set a new password.' : newpw ? 'Enter a new password for your account.' : 'Sign in to see your scores.'}</p>
+      ${up ? `<label for="am-u">Username</label><input id="am-u" autocomplete="username" maxlength="20" placeholder="Shown on rankings">` : ''}
+      ${newpw ? '' : `<label for="am-e">Email</label><input id="am-e" type="email" autocomplete="email">`}
+      ${reset ? '' : `<label for="am-p">Password</label><input id="am-p" type="password" autocomplete="${up || newpw ? 'new-password' : 'current-password'}" placeholder="${up || newpw ? 'At least 8 characters' : ''}">`}
+      <button class="btn" type="submit">${up ? 'Create account' : reset ? 'Send reset link' : newpw ? 'Save password' : 'Sign in'}</button>
+      ${!up && !reset && !newpw ? '<button type="button" class="link" id="am-f">Forgot your password?</button>' : ''}
+      <div class="msg" id="am-m" role="status"></div></form>`;
+    document.body.appendChild(wrap);
+    const f = wrap.querySelector('form'), msg = (t, ok) => { const m = $('am-m'); m.textContent = t; m.className = 'msg ' + (ok ? 'good' : 'bad'); };
+    wrap.querySelector('.x').onclick = close;
+    wrap.addEventListener('mousedown', e => { if (e.target === wrap) close(); });
+    wrap.querySelectorAll('.tabs button').forEach(b => b.onclick = () => modal(b.dataset.t));
+    if ($('am-f')) $('am-f').onclick = () => modal('reset');
+    (wrap.querySelector('input') || f).focus();
+    f.onsubmit = async e => {
+      e.preventDefault();
+      const btn = f.querySelector('.btn'), email = ($('am-e') || {}).value, pw = ($('am-p') || {}).value;
+      btn.disabled = true;
+      try {
+        if (up) {
+          const u = $('am-u').value.trim();
+          if (!/^[A-Za-z0-9_]{3,20}$/.test(u)) return msg('Usernames are 3 to 20 letters, numbers or underscores.');
+          if (!email || !email.includes('@')) return msg('Enter your email.');
+          if (!pw || pw.length < 8) return msg('Passwords need at least 8 characters.');
+          const { data: taken } = await sb.rpc('username_taken', { u });
+          if (taken) return msg('That username is taken. Try another.');
+          const { data, error } = await sb.auth.signUp({ email, password: pw, options: { data: { username: u }, emailRedirectTo: location.origin + '/#me' } });
+          if (error) return msg(error.message);
+          if (data.session) { close(); return; }
+          msg('Almost done: check your email and tap the link to confirm your account.', true);
+        } else if (reset) {
+          if (!email) return msg('Enter your email.');
+          const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: location.origin + '/' });
+          if (error) return msg(error.message);
+          msg('Check your email for the reset link.', true);
+        } else if (newpw) {
+          if (!pw || pw.length < 8) return msg('Passwords need at least 8 characters.');
+          const { error } = await sb.auth.updateUser({ password: pw });
+          if (error) return msg(error.message);
+          recovering = false; msg('Password saved.', true); setTimeout(close, 900);
+        } else {
+          if (!email || !pw) return msg('Enter your email and password.');
+          const { error } = await sb.auth.signInWithPassword({ email, password: pw });
+          if (error) return msg(error.message === 'Invalid login credentials' ? 'That email and password don’t match.' : error.message);
+          close();
+        }
+      } catch (err) { msg('Something went wrong. Try again.'); }
+      finally { btn.disabled = false; }
+    };
+  }
+
+  // ---------- syncing ----------
+  const dayOf = k => k.split(':')[3];
+  const rowFor = (g, day) => ({
+    user_id: session.user.id, day, sport: g.sp, level: g.lv, won: !!g.won,
+    points: g.won ? (g.pts || 0) : 0, moves: (g.chain || []).length, par: g.par || null,
+    score: g.score != null ? g.score : (g.won ? 10000 + (g.pts || 0) : (g.chain || []).length), game: g,
+  });
+  async function sync() {
+    if (!session) return;
+    const uid = session.user.id, doneKey = 'synced:' + uid, done = new Set(A.store.get(doneKey, []));
+    const rows = [];
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (!k || !k.startsWith('bk5:daily:')) continue;
+      const kk = k.slice(4); if (done.has(kk)) continue;
+      const g = A.store.get(kk, null);
+      if (g && g.over && g.mode === 'daily') { rows.push(rowFor(g, dayOf(kk))); done.add(kk); }
+    }
+    if (rows.length) {
+      const { error } = await sb.from('scores').upsert(rows, { onConflict: 'user_id,day,sport,level', ignoreDuplicates: true });
+      if (!error) A.store.set(doneKey, [...done]);
+    }
+    // bring this account's games onto this device, so stats, streaks and "already played" follow you
+    const since = new Date(Date.now() - 400 * 864e5).toISOString().slice(0, 10);
+    const { data } = await sb.from('scores').select('day,sport,level,game').eq('user_id', uid).gte('day', since);
+    for (const r of data || []) {
+      const k = `daily:${r.sport}:${r.level}:${r.day}`, cur = A.store.get(k, null);
+      if ((!cur || !cur.over) && r.game) { A.store.set(k, r.game); done.add(k); }
+    }
+    A.store.set(doneKey, [...done]);
+  }
+  async function loadProfile() {
+    if (!session) { profile = null; return; }
+    const { data } = await sb.from('profiles').select('username').eq('id', session.user.id).maybeSingle();
+    profile = data || null;
+  }
+  function refresh() {
+    const h = location.hash.slice(1);
+    if (!h || h === 'me' || document.querySelector('.board.intro')) A.route();
+  }
+
+  // ---------- my scores page ----------
+  async function page(main) {
+    if (!on) { main.innerHTML = `<div class="wrap"><div class="board me"><h2>Accounts are coming soon</h2><p>Your scores are saved on this device for now.</p></div></div>`; return; }
+    if (!session) {
+      main.innerHTML = `<div class="wrap"><div class="board me"><h2>My scores</h2><p>Create a free account to keep every daily result, your streaks and your best scores on any device.</p>
+        <div class="row" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px"><button class="btn" id="me-up">Create account</button><button class="btn ghost" id="me-in">Sign in</button></div></div></div>`;
+      $('me-up').onclick = () => modal('up'); $('me-in').onclick = () => modal('in'); return;
+    }
+    main.innerHTML = `<div class="wrap"><div class="board me"><p>Loading your scores…</p></div></div>`;
+    const { data, error } = await sb.from('scores').select('day,sport,level,won,points,moves,par').eq('user_id', session.user.id).order('day', { ascending: false }).limit(2000);
+    if (location.hash !== '#me') return;
+    const rows = data || [];
+    const M = A.MODES, SP = A.SP;
+    const sum = rs => { const w = rs.filter(r => r.won); return { n: rs.length, w: w.length, best: w.length ? Math.max(...w.map(r => r.points)) : null, avg: rs.length ? Math.round(rs.reduce((a, r) => a + r.points, 0) / rs.length) : 0, fewest: w.length ? Math.min(...w.map(r => r.moves)) : null }; };
+    const streak = sp => { const days = new Set(rows.filter(r => r.sport === sp).map(r => r.day)); let s = 0; const d = new Date();
+      const key = () => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+      if (!days.has(key())) d.setDate(d.getDate() - 1);
+      while (days.has(key())) { s++; d.setDate(d.getDate() - 1); } return s; };
+    const all = sum(rows), longest = Math.max(0, ...SPORTS.map(streak));
+    const card = sp => { const rs = rows.filter(r => r.sport === sp); if (!rs.length) return '';
+      return `<div><h4>${esc(SP[sp].name)} · ${streak(sp)} day streak</h4><table><tr><th>Level</th><th class="n">Wins</th><th class="n">Best</th><th class="n">Avg</th></tr>${
+        Object.keys(M).map(l => { const s = sum(rs.filter(r => r.level === l)); return s.n ? `<tr><td>${esc(M[l].name)}</td><td class="n">${s.w}/${s.n}</td><td class="n">${s.best == null ? '—' : s.best.toLocaleString()}</td><td class="n">${s.avg.toLocaleString()}</td></tr>` : ''; }).join('')}</table></div>`; };
+    const fmt = d => new Date(d + 'T12:00:00').toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
+    main.innerHTML = `<div class="wrap"><div class="board me">
+      <div class="mhd"><div><span class="pill">My scores</span><h2 style="margin-top:8px">${esc(profile && profile.username || 'Player')}</h2></div><button class="btn ghost" id="me-out">Sign out</button></div>
+      ${error ? '<p>Couldn’t load your scores right now. Refresh to try again.</p>' : ''}
+      <div class="tot"><div><b>${all.n}</b><span>Daily games</span></div><div><b>${all.w}</b><span>Wins</span></div><div><b>${all.best == null ? '—' : all.best.toLocaleString()}</b><span>Best score</span></div><div><b>${longest}</b><span>Best current streak</span></div></div>
+      ${rows.length ? `<h3>By sport</h3><div class="sp">${SPORTS.map(card).join('')}</div>
+      <h3>Recent games</h3><table><tr><th>Date</th><th>Sport</th><th>Level</th><th>Result</th><th class="n">Points</th></tr>${rows.slice(0, 30).map(r => `<tr><td>${fmt(r.day)}</td><td>${esc(SP[r.sport] ? SP[r.sport].name : r.sport)}</td><td>${esc(M[r.level] ? M[r.level].name : r.level)}</td><td>${r.won ? `<span class="w">Won</span> in ${r.moves}${r.par ? ` (best ${r.par})` : ''}` : `Lost after ${r.moves}`}</td><td class="n">${r.points.toLocaleString()}</td></tr>`).join('')}</table>`
+      : `<p style="margin-top:18px">No games yet. Play today’s puzzle in any sport and it will show up here.</p><a class="btn" href="#">Pick a sport</a>`}
+      <p class="small" style="margin-top:18px">Only daily games count here. Unlimited games aren’t saved.</p>
+    </div></div>`;
+    $('me-out').onclick = async () => { await sb.auth.signOut(); location.hash = ''; };
+  }
+
+  // ---------- hooks the game calls ----------
+  async function gameDone(g) {
+    if (!on || !session) return null;
+    try {
+      const day = A.todayKey();
+      const { error } = await sb.from('scores').upsert([rowFor(g, day)], { onConflict: 'user_id,day,sport,level', ignoreDuplicates: true });
+      if (!error) { const k = 'synced:' + session.user.id, d = new Set(A.store.get(k, [])); d.add(`daily:${g.sp}:${g.lv}:${day}`); A.store.set(k, [...d]); }
+      const { data } = await sb.rpc('day_scores', { d: day, s: g.sp, l: g.lv });
+      return Array.isArray(data) ? data.map(x => typeof x === 'number' ? x : x.day_scores) : null;
+    } catch (e) { return null; }
+  }
+  function noRank(el) {
+    if (!on) { el.textContent = 'Player rankings are coming soon.'; return; }
+    if (session) { el.textContent = 'Saved to your account.'; return; }
+    el.innerHTML = 'Want to see how you rank? <button class="link-b" style="background:none;border:0;color:var(--acc);font:inherit;font-weight:800;cursor:pointer;padding:0;text-decoration:underline">Create a free account</button> to save this score.';
+    el.querySelector('button').onclick = () => modal('up');
+  }
+  function init(app) {
+    A = app; header();
+    if (!on) return;
+    sb.auth.onAuthStateChange((ev, s) => {
+      const was = session && session.user.id; session = s;
+      if (ev === 'PASSWORD_RECOVERY') { recovering = true; setTimeout(() => modal('newpw'), 0); }
+      if (!s) { profile = null; header(); if (was) refresh(); return; }
+      if (was === s.user.id && ev !== 'USER_UPDATED') return;
+      setTimeout(async () => { await loadProfile(); header(); await sync(); if (!recovering) refresh(); }, 0);
+    });
+  }
+  window.bkAccount = { init, page, gameDone, noRank };
+})();

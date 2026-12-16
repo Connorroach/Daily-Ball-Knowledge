@@ -166,8 +166,11 @@ body[data-s=hockey] .chain .pts{color:#13803f}
 </head>
 <body data-s="home">
 <header class="top"><a class="logo" href="#">Ball <b>Knowledge</b></a>
-<nav id="nav"><a href="#football">Football</a><a href="#basketball">Basketball</a><a href="#baseball">Baseball</a><a href="#hockey">Hockey</a></nav></header>
+<nav id="nav"><a href="#football">Football</a><a href="#basketball">Basketball</a><a href="#baseball">Baseball</a><a href="#hockey">Hockey</a></nav><span id="acct"></span></header>
 <main id="main"><div class="loading">Loading…</div></main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+<script src="account.js"></script>
 <script>
 {
 const SP = {
@@ -343,6 +346,7 @@ function route(){
   stopClock(); mpLeave();
   const h = location.hash.slice(1);
   document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on', a.getAttribute('href')==='#'+h));
+  if (h==='me' && window.bkAccount){ document.body.dataset.s='home'; window.bkAccount.page($('main')); window.scrollTo(0,0); return; }
   if (SP[h]) sportPage(h); else home();
   window.scrollTo(0,0);
 }
@@ -624,9 +628,9 @@ function results(){
       el.innerHTML = r.path.map(([a,q],i)=>`<div><b>${i+1}</b><span>Name a player who ${esc(D.label[a])}: <strong>${esc(D.P[q][0])}</strong>${i===r.path.length-1?'. The computer has nothing left to ask. Win.':''}</span></div>`).join('');
     });
   }, 30);
-  if (G.mode==='daily') postScore().then(vals=>{
+  if (G.mode==='daily') (window.bkAccount ? window.bkAccount.gameDone(G) : postScore()).then(vals=>{
     const el=$('pct'); if(!el) return;
-    if (!vals){ el.textContent='Player rankings are coming soon.'; return; }
+    if (!vals){ if (window.bkAccount) window.bkAccount.noRank(el); else el.textContent='Sign in on claude.ai to see how you rank against other players.'; return; }
     const others = vals.length-1;
     if (others<=0){ el.textContent='You’re the first to finish today’s '+lg+' '+LV.name+' puzzle.'; return; }
     const below = vals.filter(v=>v<G.score).length;
@@ -951,6 +955,7 @@ function remAt(g, i){
   for (let k=0;k<i;k++){ const p=g.chain[k].p; if(D.P[p][3]) for(const c of D.P[p][4]) rem[c]--; }
   return rem;
 }
+if (window.bkAccount) window.bkAccount.init({store, todayKey, SP, MODES, movesTxt, esc, route});
 route();
 }
 </script>

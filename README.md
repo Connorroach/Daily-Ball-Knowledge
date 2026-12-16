@@ -5,11 +5,20 @@ Daily sports chain trivia for football, basketball, baseball and hockey. Name a 
 ## What's here
 - `index.html`: the whole game (HTML, CSS and JavaScript in one file)
 - `data/*.json`: player and category data for each sport
+- `account.js`, `config.js`: player accounts (sign up, sign in, saved scores, "My scores" page, percentile ranking) using Supabase
+- `supabase.sql`: database tables and security rules for accounts
 
 It's a static site: any static host (Vercel, Netlify, GitHub Pages) can serve it as is. No build step.
 
+## Turning on accounts
+1. Create a free project at supabase.com.
+2. In the project, open SQL Editor, paste all of `supabase.sql`, and click Run.
+3. Authentication > URL Configuration: set Site URL to the website's address (for example https://daily-ball-knowledge.vercel.app).
+4. Project Settings > API: copy the Project URL and the publishable (anon) key into `config.js`. Never put the secret / service_role key in this repo.
+
+Until `config.js` is filled in, the Sign in button stays hidden and scores are kept on each device only.
+
 ## Still to do on the real website
-- Player rankings ("% of players you beat") need a backend such as Supabase.
 - Online multiplayer rooms need a realtime backend (Supabase Realtime works).
 - The $5 unlimited unlock needs a Stripe Payment Link (`PAY_URL` in `index.html`) and a way to remember who paid.
 

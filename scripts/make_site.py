@@ -2,7 +2,8 @@
 import sys, shutil, os
 src, dst = sys.argv[1], sys.argv[2]   # e.g. ../ball-knowledge  .
 s = open(os.path.join(src, 'index.html'), encoding='utf-8').read()
-for a, b in [("el.textContent='Sign in on claude.ai to see how you rank against other players.'", "el.textContent='Player rankings are coming soon.'"),
+for a, b in [('<script>\n{', '<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>\n<script src="config.js"></script>\n<script src="account.js"></script>\n<script>\n{'),
+             ('</nav></header>', '</nav><span id="acct"></span></header>'),
              ("$('mpmsg').textContent='Multiplayer needs you signed in on claude.ai with access to this game.'", "$('mpmsg').textContent='Online multiplayer is coming soon.'"),
              ("const SHARE_URL = 'https://claude.ai/artifact/9iJyH5UrwG1aUEiWGdj2Pp';", "const SHARE_URL = /claude\\.ai|claudeusercontent/.test(location.host) ? 'https://claude.ai/artifact/9iJyH5UrwG1aUEiWGdj2Pp' : location.origin + '/';")]:
     assert s.count(a) == 1, a; s = s.replace(a, b)
