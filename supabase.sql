@@ -1,4 +1,4 @@
--- Ball Knowledge accounts and scores. Paste into Supabase > SQL Editor and click Run (safe to run again).
+-- Hall of Chain accounts and scores. Paste into Supabase > SQL Editor and click Run (safe to run again).
 
 create table if not exists public.profiles (
   id uuid primary key references auth.users on delete cascade,

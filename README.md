@@ -1,4 +1,4 @@
-# Ball Knowledge
+# Hall of Chain
 
 Daily sports chain trivia for football, basketball, baseball and hockey. Name a player, the computer names something about them, name someone else who fits, and keep going until the computer runs out of things to ask.
 

@@ -3,10 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Ball Knowledge</title>
-<meta name="claude:search" content="Ball Knowledge is a daily sports chain game for football, basketball, baseball and hockey fans. You name a real player, the computer answers with something about that player, like a team, jersey number or college, and you must name another player who fits; categories can't repeat and you win by making the computer run out. Each sport has its own look: turf, hardwood, ballpark and ice, with a fewest-moves score, a daily puzzle, best answers and an unlimited mode.">
+<title>Hall of Chain</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22hocg%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23fff6c2%22/%3E%3Cstop%20offset%3D%22.5%22%20stop-color%3D%22%23f2b705%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23a86b00%22/%3E%3C/linearGradient%3E%3CclipPath%20id%3D%22hocc%22%3E%3Crect%20x%3D%2230%22%20y%3D%2216%22%20width%3D%2214%22%20height%3D%2215%22/%3E%3C/clipPath%3E%3C/defs%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%2229.5%22%20fill%3D%22%230d0d0d%22%20stroke%3D%22url%28%23hocg%29%22%20stroke-width%3D%223%22/%3E%3Cg%20transform%3D%22rotate%28-40%2032%2032%29%22%20fill%3D%22none%22%3E%3Crect%20x%3D%228%22%20y%3D%2224%22%20width%3D%2230%22%20height%3D%2216%22%20rx%3D%228%22%20stroke%3D%22%230d0d0d%22%20stroke-width%3D%2210%22/%3E%3Crect%20x%3D%228%22%20y%3D%2224%22%20width%3D%2230%22%20height%3D%2216%22%20rx%3D%228%22%20stroke%3D%22url%28%23hocg%29%22%20stroke-width%3D%225.5%22/%3E%3Crect%20x%3D%2226%22%20y%3D%2224%22%20width%3D%2230%22%20height%3D%2216%22%20rx%3D%228%22%20stroke%3D%22%230d0d0d%22%20stroke-width%3D%2210%22/%3E%3Crect%20x%3D%2226%22%20y%3D%2224%22%20width%3D%2230%22%20height%3D%2216%22%20rx%3D%228%22%20stroke%3D%22url%28%23hocg%29%22%20stroke-width%3D%225.5%22/%3E%3Cg%20clip-path%3D%22url%28%23hocc%29%22%3E%3Crect%20x%3D%228%22%20y%3D%2224%22%20width%3D%2230%22%20height%3D%2216%22%20rx%3D%228%22%20stroke%3D%22%230d0d0d%22%20stroke-width%3D%2210%22/%3E%3Crect%20x%3D%228%22%20y%3D%2224%22%20width%3D%2230%22%20height%3D%2216%22%20rx%3D%228%22%20stroke%3D%22url%28%23hocg%29%22%20stroke-width%3D%225.5%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E">
+<meta name="claude:search" content="Hall of Chain is a daily sports chain game for football, basketball, baseball and hockey fans. You name a real player, the computer answers with something about that player, like a team, jersey number or college, and you must name another player who fits; categories can't repeat and you win by making the computer run out. Each sport has its own look: turf, hardwood, ballpark and ice, with a fewest-moves score, a daily puzzle, best answers and an unlimited mode.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Saira+Condensed:wght@700;800&family=Bungee&family=Alfa+Slab+One&family=Russo+One&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Bebas+Neue&family=Saira+Condensed:wght@700;800&family=Bungee&family=Alfa+Slab+One&family=Russo+One&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--bg:#101611;--ink:#f3f6f2;--mute:#b9c4bb;--panel:#151d17;--line:rgba(255,255,255,.14);--acc:#ff6a13;--acc2:#ffd23f;--good:#38d27a;--bad:#ff4d4d;--hfont:'Saira Condensed',Impact,sans-serif;--card:#1b241d;--cardink:#f3f6f2}
 *{box-sizing:border-box;min-width:0}
@@ -16,8 +17,15 @@ button,input{font:inherit}
 a{color:inherit}
 :focus-visible{outline:3px solid var(--acc2);outline-offset:2px}
 .top{display:flex;align-items:center;gap:12px;padding:12px max(16px,4vw);background:rgba(0,0,0,.55);border-bottom:3px solid var(--acc);position:relative;z-index:2}
-.logo{font:800 30px/1 'Saira Condensed',Impact,sans-serif;letter-spacing:.5px;text-decoration:none;color:#fff;white-space:nowrap}
-.logo b{color:var(--acc)}
+.logo{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:#fff;white-space:nowrap}
+.logo svg{width:40px;height:40px;flex:none;filter:drop-shadow(0 2px 6px rgba(0,0,0,.5))}
+.wm{font:400 32px/1 'Bebas Neue',Impact,sans-serif;letter-spacing:.06em;display:inline-flex;align-items:center;gap:.22em}
+.wm i{font:800 .42em/1 Inter,sans-serif;font-style:normal;letter-spacing:.12em;text-transform:uppercase;color:#111;background:linear-gradient(135deg,#fff6c2,#f2b705 55%,#a86b00);padding:.3em .42em;border-radius:.3em;transform:translateY(-.08em)}
+.wm .gold{background:linear-gradient(180deg,#fff6c2 0%,#f7c948 40%,#d99a00 62%,#a86b00 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .mark{width:clamp(84px,14vw,128px);height:clamp(84px,14vw,128px);display:block;margin:0 auto 14px;filter:drop-shadow(0 8px 24px rgba(242,183,5,.35))}
+.hero .wm{font-size:clamp(56px,12vw,128px);text-shadow:none}
+.hero .wm span:first-child{color:#fff;text-shadow:0 4px 0 rgba(0,0,0,.35)}
+.hero .wm .gold{filter:drop-shadow(0 4px 0 rgba(0,0,0,.45))}
 .top nav{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
 .top nav a{padding:8px 12px;border-radius:999px;text-decoration:none;font-weight:600;font-size:14px;color:#dfe6e0}
 .top nav a.on{background:var(--acc);color:#111}
@@ -165,7 +173,8 @@ body[data-s=hockey] .chain .pts{color:#13803f}
 </style>
 </head>
 <body data-s="home">
-<header class="top"><a class="logo" href="#">Ball <b>Knowledge</b></a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="hocmark" viewBox="0 0 64 64"><defs><linearGradient id="hocg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff6c2"/><stop offset=".5" stop-color="#f2b705"/><stop offset="1" stop-color="#a86b00"/></linearGradient><clipPath id="hocc"><rect x="30" y="16" width="14" height="15"/></clipPath></defs><circle cx="32" cy="32" r="29.5" fill="#0d0d0d" stroke="url(#hocg)" stroke-width="3"/><g transform="rotate(-40 32 32)" fill="none"><rect x="8" y="24" width="30" height="16" rx="8" stroke="#0d0d0d" stroke-width="10"/><rect x="8" y="24" width="30" height="16" rx="8" stroke="url(#hocg)" stroke-width="5.5"/><rect x="26" y="24" width="30" height="16" rx="8" stroke="#0d0d0d" stroke-width="10"/><rect x="26" y="24" width="30" height="16" rx="8" stroke="url(#hocg)" stroke-width="5.5"/><g clip-path="url(#hocc)"><rect x="8" y="24" width="30" height="16" rx="8" stroke="#0d0d0d" stroke-width="10"/><rect x="8" y="24" width="30" height="16" rx="8" stroke="url(#hocg)" stroke-width="5.5"/></g></g></symbol></svg>
+<header class="top"><a class="logo" href="#" aria-label="Hall of Chain home"><svg aria-hidden="true"><use href="#hocmark"/></svg><span class="wm"><span>Hall</span><i>of</i><span class="gold">Chain</span></span></a>
 <nav id="nav"><a href="#football">Football</a><a href="#basketball">Basketball</a><a href="#baseball">Baseball</a><a href="#hockey">Hockey</a></nav><span id="acct"></span></header>
 <main id="main"><div class="loading">Loading…</div></main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -356,9 +365,9 @@ function home(){
   document.body.dataset.s = 'home';
   const res = Object.keys(SP).map(sp=>{const done=Object.keys(MODES).filter(l=>(store.get(`daily:${sp}:${l}:${todayKey()}`,null)||{}).over).map(l=>MODES[l].name);return done.length?`Played today: ${done.join(', ')}`:'Today’s puzzle is live'});
   $('main').innerHTML = `<div class="home"><div class="wrap">
-    <div class="hero"><h1>Ball <b>Knowledge</b></h1>
+    <div class="hero"><svg class="mark" aria-hidden="true"><use href="#hocmark"/></svg><h1 class="wm" style="justify-content:center"><span>Hall</span><i>of</i><span class="gold">Chain</span></h1>
       <p>Name a player. The computer fires back with something about them. Name someone else who fits. Keep going until the computer runs out of things to say.</p>
-      <div class="how"><div><b>You name a player</b><span>Any real player, past or present.</span></div><div><b>The computer counters</b><span>“Name someone who wore #11”, “went to Michigan”, “played for the Browns”.</span></div><div><b>No repeats</b><span>Every category burns once. Stump the computer for +100.</span></div></div>
+      <div class="how"><div><b>You name a player</b><span>Any real player, past or present.</span></div><div><b>The computer counters</b><span>“Name someone who wore #11”, “went to Michigan”, “played for the Browns”.</span></div><div><b>No repeats</b><span>Every category burns once. Stump the computer in as few moves as you can.</span></div></div>
     </div>
     <div class="sports">${Object.entries(SP).map(([k,s],i)=>`<a class="tile" href="#${k}">${ART[k]}<h2 style="font-family:${({football:"'Saira Condensed'",basketball:'Bungee',baseball:"'Alfa Slab One'",hockey:"'Russo One'"})[k]},sans-serif">${s.name}</h2><p>${s.blurb}</p><span class="st">${res[i]}</span></a>`).join('')}</div>
   </div><footer>New daily puzzle in every sport at midnight. Player data from nflverse, sportsdataverse, the Lahman database and NHL rosters.</footer></div>`;
@@ -639,6 +648,7 @@ function results(){
 }
 // ---------- share card ----------
 const SHARE_URL = /claude\.ai|claudeusercontent/.test(location.host) ? 'https://claude.ai/artifact/9iJyH5UrwG1aUEiWGdj2Pp' : location.origin + '/';
+const MARK_URI = 'data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22hocg%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23fff6c2%22/%3E%3Cstop%20offset%3D%22.5%22%20stop-color%3D%22%23f2b705%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23a86b00%22/%3E%3C/linearGradient%3E%3CclipPath%20id%3D%22hocc%22%3E%3Crect%20x%3D%2230%22%20y%3D%2216%22%20width%3D%2214%22%20height%3D%2215%22/%3E%3C/clipPath%3E%3C/defs%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%2229.5%22%20fill%3D%22%230d0d0d%22%20stroke%3D%22url%28%23hocg%29%22%20stroke-width%3D%223%22/%3E%3Cg%20transform%3D%22rotate%28-40%2032%2032%29%22%20fill%3D%22none%22%3E%3Crect%20x%3D%228%22%20y%3D%2224%22%20width%3D%2230%22%20height%3D%2216%22%20rx%3D%228%22%20stroke%3D%22%230d0d0d%22%20stroke-width%3D%2210%22/%3E%3Crect%20x%3D%228%22%20y%3D%2224%22%20width%3D%2230%22%20height%3D%2216%22%20rx%3D%228%22%20stroke%3D%22url%28%23hocg%29%22%20stroke-width%3D%225.5%22/%3E%3Crect%20x%3D%2226%22%20y%3D%2224%22%20width%3D%2230%22%20height%3D%2216%22%20rx%3D%228%22%20stroke%3D%22%230d0d0d%22%20stroke-width%3D%2210%22/%3E%3Crect%20x%3D%2226%22%20y%3D%2224%22%20width%3D%2230%22%20height%3D%2216%22%20rx%3D%228%22%20stroke%3D%22url%28%23hocg%29%22%20stroke-width%3D%225.5%22/%3E%3Cg%20clip-path%3D%22url%28%23hocc%29%22%3E%3Crect%20x%3D%228%22%20y%3D%2224%22%20width%3D%2230%22%20height%3D%2216%22%20rx%3D%228%22%20stroke%3D%22%230d0d0d%22%20stroke-width%3D%2210%22/%3E%3Crect%20x%3D%228%22%20y%3D%2224%22%20width%3D%2230%22%20height%3D%2216%22%20rx%3D%228%22%20stroke%3D%22url%28%23hocg%29%22%20stroke-width%3D%225.5%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E';
 const TAGLINE = 'Think you can beat me? First you got to beat the computer.';
 const CARD = {
   football:{a:'#0b2a14',b:'#1f6b34',stripe:'rgba(255,255,255,.07)',acc:'#ff6a13',acc2:'#ffd23f',ink:'#ffffff',font:"'Saira Condensed'"},
@@ -650,7 +660,7 @@ const tileOf = s => s.t===9 ? 'win' : (s.n||9)<=2 ? 'red' : (s.n||9)<=4 ? 'orang
 function shareText(){
   const lg = SP[G.sp].lg, em = {win:'🏆',red:'🟥',orange:'🟧',green:'🟩'};
   const tiles = G.chain.map(s=>em[tileOf(s)]).join('');
-  return `${SP[G.sp].em} BALL KNOWLEDGE · ${lg} ${LV.name}${G.mode==='daily'?' · Daily #'+(G.day+1):''}\n`+
+  return `${SP[G.sp].em} HALL OF CHAIN · ${lg} ${LV.name}${G.mode==='daily'?' · Daily #'+(G.day+1):''}\n`+
     `${G.won?`🏆 ${(G.pts||0).toLocaleString()} pts · beat the computer in ${movesTxt(G.chain.length)}${G.par?` (fastest possible: ${G.par})`:''}`:`😤 0 pts · the computer survived my ${G.chain.length}-move chain`}\n${tiles}${G.timeout?' ⏱️':''}\n\n${TAGLINE}\n${SHARE_URL}`;
 }
 async function drawCard(){
@@ -660,9 +670,10 @@ async function drawCard(){
   const g = x.createLinearGradient(0,0,0,H); g.addColorStop(0,T.a); g.addColorStop(1,T.b); x.fillStyle = g; x.fillRect(0,0,W,H);
   x.save(); x.fillStyle = T.stripe; for (let i=-H;i<W;i+=120){ x.beginPath(); x.moveTo(i,0); x.lineTo(i+60,0); x.lineTo(i+60+H*.6,H); x.lineTo(i+H*.6,H); x.fill(); } x.restore();
   x.fillStyle = T.acc; x.fillRect(0,0,W,18); x.fillRect(0,H-18,W,18);
-  x.textAlign = 'left'; x.fillStyle = T.ink; x.font = F(64); x.fillText('BALL KNOWLEDGE', 70, 140);
+  x.textAlign = 'left'; try { const m = new Image(); m.src = MARK_URI; await m.decode(); x.drawImage(m, 66, 66, 104, 104); } catch(e){}
+  x.fillStyle = T.ink; x.font = F(64); x.fillText('HALL OF CHAIN', 190, 130);
   x.font = '600 34px Inter, sans-serif'; x.fillStyle = 'rgba(255,255,255,.85)';
-  x.fillText(`${SP[G.sp].lg} · ${LV.name}${G.mode==='daily'?' · Daily #'+(G.day+1):' · Unlimited'}`, 72, 195);
+  x.fillText(`${SP[G.sp].lg} · ${LV.name}${G.mode==='daily'?' · Daily #'+(G.day+1):' · Unlimited'}`, 192, 178);
   // score
   x.textAlign = 'center'; x.fillStyle = T.acc2; x.font = F(300); x.fillText((G.pts||0).toLocaleString(), W/2, 560);
   x.font = '800 40px Inter, sans-serif'; x.fillStyle = T.ink; x.fillText('POINTS', W/2, 625);
@@ -705,7 +716,7 @@ async function bindShare(){
   $('shFb').href = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(SHARE_URL)}&quote=${encodeURIComponent(text)}`;
   let blob = null;
   try { blob = await drawCard(); const img = $('card'); if (img && blob){ img.src = URL.createObjectURL(blob); img.hidden = false; } } catch(e){}
-  const file = blob ? new File([blob], 'ball-knowledge.png', {type:'image/png'}) : null;
+  const file = blob ? new File([blob], 'hall-of-chain.png', {type:'image/png'}) : null;
   const nat = $('shNative');
   if (!nat) return;
   if (!navigator.share) nat.hidden = true;
@@ -721,8 +732,8 @@ async function bindShare(){
   };
   $('shSave').onclick = async()=>{
     if (!blob) return;
-    try{ const dl = await window.claude?.use?.('downloads'); if (dl){ await dl.save({filename:'ball-knowledge.png', data:blob}); msg.textContent='Saved.'; return; } }catch(e){}
-    const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='ball-knowledge.png'; document.body.appendChild(a); a.click(); a.remove();
+    try{ const dl = await window.claude?.use?.('downloads'); if (dl){ await dl.save({filename:'hall-of-chain.png', data:blob}); msg.textContent='Saved.'; return; } }catch(e){}
+    const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='hall-of-chain.png'; document.body.appendChild(a); a.click(); a.remove();
   };
 }
 
@@ -898,7 +909,7 @@ function mpRender(){
   let body = '';
   if (st.ph==='lobby'){
     body = `<span class="pill">${lg} · Room code</span><div class="roomcode">${MP.code}</div>
-      <p>Send this code to your friends. They open Ball Knowledge, go to ${SP[MP.sp].name}, tap Multiplayer and join ${MP.code}.</p>
+      <p>Send this code to your friends. They open Hall of Chain, go to ${SP[MP.sp].name}, tap Multiplayer and join ${MP.code}.</p>
       <h3>Players</h3><div class="chips">${chips}</div>
       ${MP.host?`<div class="row"><button class="btn big" id="mpGo" ${st.pl.length<2?'disabled':''}>${st.pl.length<2?'Waiting for players…':'Start the game'}</button></div>`:`<p class="small">Waiting for the host to start.</p>`}`;
   } else if (st.ph==='play'){

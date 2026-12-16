@@ -1,4 +1,4 @@
-// Player accounts for the Ball Knowledge website (Supabase auth + score history).
+// Player accounts for the Hall of Chain website (Supabase auth + score history).
 // Loaded before the game script. Does nothing until config.js has the Supabase URL and publishable key.
 (() => {
   const C = window.BK_CONFIG || {};
